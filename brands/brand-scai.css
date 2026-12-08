@@ -76,10 +76,9 @@
   --warning-soft:        var(--color-warning-dim);
   --danger:              var(--color-danger);
 
-  /* Fonts */
-  --font-funnel-sans: var(--font-body);
-  --font-glegoo:      var(--font-display);
-  --font-jetbrains:   var(--font-mono);
+  /* Fonts — intentionally NOT overriding --font-funnel-sans / --font-glegoo
+     so Next.js next/font optimization is preserved. Only override mono font
+     because SCAI uses JetBrains Mono, not Ovally core's Geist Mono. */
 
   /* Radius */
   --radius: 0.875rem;   /* 14px — Tailwind --radius token used by shadcn components */
