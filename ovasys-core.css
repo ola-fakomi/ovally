@@ -12,7 +12,7 @@
    Font import (add to your HTML <head>):
      <link rel="preconnect" href="https://fonts.googleapis.com">
      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-     <link href="https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&family=Funnel+Sans:ital,wdth,wght@0,75..125,300..800;1,75..125,300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+     <link href="https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&family=Funnel+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
    ════════════════════════════════════════════════════════════════ */
 
 
@@ -37,11 +37,11 @@
   --text-xl:   18px;
   --text-2xl:  20px;
   --text-3xl:  24px;
-  --text-4xl:  32px;
-  --text-5xl:  40px;
-  --text-6xl:  clamp(40px, 5vw, 60px);
-  --text-7xl:  clamp(48px, 6vw, 72px);
-  --text-8xl:  clamp(48px, 7vw, 90px);
+  --text-4xl:     32px;
+  --text-heading: 36px;   /* section heading — Ola Fakomi --fs-heading, SCAI h1 mobile */
+  --text-5xl:     40px;
+  --text-6xl:  48px;
+  --text-7xl:  60px;
 
   /* ── Typography: Weights ─────────────────── */
   --weight-light:    300;
@@ -53,6 +53,9 @@
   /* ── Typography: Tracking ────────────────── */
   --tracking-tight:   -0.06em;
   --tracking-snug:    -0.04em;
+  --tracking-close:   -0.03em;   /* Ola Fakomi display/heading */
+  --tracking-near:    -0.02em;   /* Ola Fakomi subheading */
+  --tracking-soft:    -0.01em;   /* SCAI .font-display */
   --tracking-normal:   0em;
   --tracking-wide:     0.02em;
   --tracking-wider:    0.05em;
@@ -82,6 +85,7 @@
   /* ── Radius Scale ────────────────────────── */
   --r-xs:  6px;
   --r-sm:  8px;
+  --r-md:  14px;   /* SCAI card radius */
   --r:     16px;
   --r-lg:  24px;
   --r-xl:  32px;
@@ -174,11 +178,11 @@ img, video { display: block; max-width: 100%; }
 .type-xl   { font-size: var(--text-xl); }
 .type-2xl  { font-size: var(--text-2xl); }
 .type-3xl  { font-size: var(--text-3xl); }
-.type-4xl  { font-size: var(--text-4xl); }
-.type-5xl  { font-size: var(--text-5xl); }
+.type-4xl     { font-size: var(--text-4xl); }
+.type-heading { font-size: var(--text-heading); }
+.type-5xl     { font-size: var(--text-5xl); }
 .type-6xl  { font-size: var(--text-6xl); }
 .type-7xl  { font-size: var(--text-7xl); }
-.type-8xl  { font-size: var(--text-8xl); }
 
 /* Weight classes */
 .type-light    { font-weight: var(--weight-light); }
@@ -210,7 +214,7 @@ img, video { display: block; max-width: 100%; }
 /* Composed semantic styles */
 .display-hero {
   font-family: var(--font-display);
-  font-size: var(--text-7xl);
+  font-size: var(--text-6xl);
   font-weight: var(--weight-bold);
   line-height: 1.05;
   letter-spacing: var(--tracking-tight);

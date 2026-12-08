@@ -1,0 +1,96 @@
+/* ════════════════════════════════════════════════════════════════
+   OVALLY — Brand: SCAI
+   Light warm-ivory background · Terracotta accent
+   Used by: STEM Connect Attendee Index, case study pages
+   Source of truth: eventModel/scai/app/globals.css
+   ────────────────────────────────────────────────────────────────
+   Fonts: Funnel Sans (body) · Glegoo (display/headings) ·
+          JetBrains Mono (data tags) — all Ovally core, no overrides.
+   Card radius in SCAI project: 0.875rem (14px).
+   ════════════════════════════════════════════════════════════════ */
+
+[data-brand="scai"] {
+
+  /* ── Backgrounds & Surfaces ── */
+  --color-bg:        hsl(56 20% 95%);   /* #F5F4EE warm ivory  — --background */
+  --color-surface:   hsl(0 0% 100%);    /* #FFFFFF white       — --card */
+  --color-surface-2: hsl(50 12% 92%);   /* #EFEDE5             — --surface-muted */
+  --color-surface-3: hsl(50 10% 88%);   /* hover state */
+
+  /* ── Borders ── */
+  --color-border:        hsl(50 15% 86%);   /* #E4E1D6 — --border */
+  --color-border-strong: hsl(50 12% 80%);   /* #D2CEC1 — --border-strong (inputs) */
+  --color-border-s:      hsl(50 15% 90%);
+  --color-border-xs:     hsl(50 15% 93%);
+
+  /* ── Text ── */
+  --color-white:      #ffffff;
+  --color-text:       hsl(40 5% 11%);   /* #1F1E1C — --foreground */
+  --color-text-muted: hsl(45 5% 40%);   /* #6B6960 — --text-muted */
+  --color-text-faint: hsl(50 5% 58%);   /* #9A978C — --text-faint */
+  --color-text-ghost: hsl(50 5% 75%);
+  --color-text-light: hsl(40 5% 20%);
+
+  /* ── Accent: Terracotta ── */
+  --color-accent:       hsl(15 56% 52%);   /* #C96442 — --accent */
+  --color-accent-dim:   hsl(15 55% 92%);   /* #F6E3DA — --accent-soft */
+  --color-accent-hover: hsl(15 59% 44%);   /* #B4552F — --accent-hover */
+
+  /* ── Status colors ── */
+  --color-success:      hsl(116 25% 39%);  /* #4F7A4A — --success */
+  --color-success-dim:  hsl(110 20% 91%);  /* #E6EFE2 — --success-soft */
+  --color-warning:      hsl(36 72% 42%);   /* #B7791F — --warning */
+  --color-warning-dim:  hsl(36 60% 90%);   /* #F7EBD3 — --warning-soft */
+  --color-danger:       hsl(10 65% 45%);   /* #B3412E — --danger */
+  --color-danger-dim:   hsl(10 60% 93%);
+
+  /* ── Light-theme overrides ── */
+  --color-on-accent:  #ffffff;
+
+  /* ── Font token overrides ── */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;   /* SCAI uses JetBrains, not Geist Mono */
+  --r:         14px;                                         /* SCAI card radius = 0.875rem */
+
+  /* ── Project aliases — SCAI shadcn/Tailwind naming ──────────────────────
+     These let the SCAI project pull from Ovally without renaming components.
+     Each alias resolves to an Ovally semantic token above.
+     ─────────────────────────────────────────────────────────────────────── */
+
+  /* Colors */
+  --background:          var(--color-bg);
+  --foreground:          var(--color-text);
+  --card:                var(--color-surface);
+  --card-foreground:     var(--color-text);
+  --surface-muted:       var(--color-surface-2);
+  --text-muted:          var(--color-text-muted);
+  --text-faint:          var(--color-text-faint);
+  --border:              var(--color-border);
+  --border-strong:       var(--color-border-strong);
+  --accent:              var(--color-accent);
+  --accent-hover:        var(--color-accent-hover);
+  --accent-soft:         var(--color-accent-dim);
+  --accent-foreground:   var(--color-on-accent);
+  --success:             var(--color-success);
+  --success-soft:        var(--color-success-dim);
+  --warning:             var(--color-warning);
+  --warning-soft:        var(--color-warning-dim);
+  --danger:              var(--color-danger);
+
+  /* Fonts */
+  --font-funnel-sans: var(--font-body);
+  --font-glegoo:      var(--font-display);
+  --font-jetbrains:   var(--font-mono);
+
+  /* Radius */
+  --radius: 0.875rem;   /* 14px — Tailwind --radius token used by shadcn components */
+}
+
+/* On light theme, "white" text needs to be dark */
+[data-brand="scai"] .display-hero,
+[data-brand="scai"] .display-section,
+[data-brand="scai"] .display-card,
+[data-brand="scai"] .heading,
+[data-brand="scai"] .section-title { color: var(--color-text); }
+
+[data-brand="scai"] .text-white { color: var(--color-text); }
+[data-brand="scai"] .num-chip   { color: var(--color-text); }

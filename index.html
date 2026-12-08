@@ -1,278 +1,437 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="ovasys">
+<html lang="en" data-brand="ovasys">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ovally — Ovasys Design System</title>
+  <title>Introduction — Ovally</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&family=Funnel+Sans:ital,wdth,wght@0,75..125,300..800;1,75..125,300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Core Ovally fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&family=Funnel+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Ola Fakomi brand fonts (loaded here so the brand preview works) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@300;400&family=Unbounded:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Ovally: core + all themes -->
+  <!-- Ovally: core + all brand tokens -->
   <link rel="stylesheet" href="ovasys-core.css" />
-  <link rel="stylesheet" href="themes/theme-ovasys.css" />
-  <link rel="stylesheet" href="themes/theme-redlyne.css" />
-  <link rel="stylesheet" href="themes/theme-scai.css" />
+  <link rel="stylesheet" href="brands/brand-ovasys.css" />
+  <link rel="stylesheet" href="brands/brand-redlyne.css" />
+  <link rel="stylesheet" href="brands/brand-scai.css" />
+  <link rel="stylesheet" href="brands/brand-olafakomi.css" />
 
   <style>
-    /* ── Style guide chrome only — not part of the design system ── */
+    /* ══════════════════════════════════════════════
+       STYLE GUIDE SHELL
+       ══════════════════════════════════════════════ */
 
-    /* Nav */
-    .sg-nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 56px;
-      z-index: var(--z-nav);
-      background: var(--color-bg);
+    .sg-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    .sg-sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 1px solid var(--color-border-s);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sg-sidebar-header {
+      padding: 20px 20px 16px;
       border-bottom: 1px solid var(--color-border-s);
+      flex-shrink: 0;
+    }
+
+    .sg-wordmark {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .sg-wordmark span { color: var(--color-accent); }
+
+    .sg-tagline {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-faint);
+      line-height: 1.4;
+    }
+
+    /* ── Nav ─────────────────────────────────────── */
+    .sg-nav {
+      flex: 1;
+      padding: 8px 0;
+      overflow-y: auto;
+    }
+
+    .sg-nav-group {
+      margin-bottom: 2px;
+    }
+
+    /* Collapsible group header */
+    .sg-nav-group-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 32px;
+      width: 100%;
+      padding: 5px 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: color var(--duration-fast);
+      user-select: none;
     }
-    .sg-logo {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--color-white);
-      letter-spacing: -0.02em;
+    .sg-nav-group-header:hover { color: var(--color-text); }
+    .sg-nav-group.open > .sg-nav-group-header { color: var(--color-text); font-weight: 500; }
+
+    .sg-nav-chevron {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+      transform: rotate(-90deg);
+      opacity: 0.5;
     }
-    .sg-logo span {
+    .sg-nav-group.open .sg-nav-chevron { transform: rotate(0deg); }
+
+    /* Sub-nav items — hidden until group is open */
+    .sg-nav-subnav {
+      display: none;
+      flex-direction: column;
+      padding-bottom: 6px;
+    }
+    .sg-nav-group.open .sg-nav-subnav { display: flex; }
+
+    .sg-nav-sublink {
+      display: block;
+      padding: 3px 16px 3px 12px;
+      margin-left: 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+      transition: color var(--duration-fast), border-color var(--duration-fast);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+    }
+    .sg-nav-sublink:hover {
       color: var(--color-accent);
+      border-left-color: var(--color-accent);
     }
-    .sg-version {
+    .sg-nav-sublink.active {
+      color: var(--color-accent);
+      font-weight: 500;
+      border-left-color: var(--color-accent);
+    }
+
+    /* ── Brand switcher (sidebar footer) ─────────── */
+    .sg-sidebar-footer {
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--color-border-s);
+      flex-shrink: 0;
+    }
+
+    .sg-brand-label {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--color-text-faint);
-      margin-left: 10px;
+      margin-bottom: 6px;
+      padding-left: 4px;
     }
-    .sg-nav-right {
+
+    .sg-brand-btn {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    /* Theme switcher */
-    .theme-switcher {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--color-surface-2);
-      border: 1px solid var(--color-border-s);
-      border-radius: var(--r-pill);
-      padding: 3px;
-    }
-    .theme-btn {
+      padding: 5px 8px;
+      border-radius: var(--r-sm);
       font-family: var(--font-body);
       font-size: 12px;
       font-weight: 400;
       color: var(--color-text-muted);
       background: none;
       border: none;
-      border-radius: var(--r-pill);
-      padding: 5px 14px;
       cursor: pointer;
-      transition: all var(--duration-base) var(--ease-out);
-      white-space: nowrap;
-    }
-    .theme-btn:hover { color: var(--color-text); }
-    .theme-btn.active {
-      background: var(--color-accent);
-      color: var(--color-bg);
-      font-weight: 500;
-    }
-
-    /* Layout */
-    main {
-      padding-top: 56px;
-      max-width: 1024px;
-      margin: 0 auto;
-      padding-left: 32px;
-      padding-right: 32px;
-    }
-
-    /* Section blocks */
-    .sg-section {
-      padding: 64px 0 0;
-      border-top: 1px solid var(--color-border-s);
-      margin-top: 64px;
-    }
-    .sg-section:first-child { border-top: none; }
-
-    .sg-section-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      margin-bottom: 8px;
-    }
-    .sg-section-heading {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--color-white);
-      letter-spacing: -0.03em;
-      margin-bottom: 40px;
-    }
-
-    /* Sub-block */
-    .sg-block {
-      margin-bottom: 48px;
-    }
-    .sg-block-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--color-text-faint);
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--color-border-s);
-    }
-
-    /* Preview box */
-    .sg-preview {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border-s);
-      border-radius: var(--r);
-      padding: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-    .sg-preview--col {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    /* Color swatches */
-    .swatch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-    }
-    .swatch {
-      border-radius: var(--r-sm);
-      overflow: hidden;
-      border: 1px solid var(--color-border-s);
-    }
-    .swatch-color {
-      height: 56px;
+      text-align: left;
+      transition: color var(--duration-fast), background var(--duration-fast);
       width: 100%;
+      line-height: 1;
     }
-    .swatch-info {
-      padding: 8px 10px;
-      background: var(--color-surface-2);
-    }
-    .swatch-name {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--color-text-muted);
-      margin-bottom: 2px;
-    }
-    .swatch-value {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--color-text-faint);
-    }
+    .sg-brand-btn:hover { color: var(--color-text); background: var(--color-surface-2); }
+    .sg-brand-btn.active { color: var(--color-text); background: var(--color-surface-2); font-weight: 500; }
+    .sg-brand-btn.placeholder-brand { opacity: 0.5; cursor: not-allowed; }
+    .sg-brand-btn.placeholder-brand:hover { background: none; color: var(--color-text-muted); }
 
-    /* Type scale rows */
-    .type-row {
-      display: flex;
-      align-items: baseline;
-      gap: 24px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--color-border-xs);
-    }
-    .type-row:last-child { border-bottom: none; }
-    .type-row-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--color-text-faint);
-      width: 100px;
+    .sg-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
       flex-shrink: 0;
     }
-    .type-row-sample {
-      color: var(--color-white);
-      line-height: 1.2;
-    }
 
-    /* Spacing & radius visuals */
-    .scale-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .scale-item {
+    .sg-brand-meta {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      gap: 1px;
     }
-    .scale-block {
-      background: var(--color-accent-dim);
-      border: 1px solid var(--color-accent);
-    }
-    .scale-label {
+
+    .sg-brand-name { line-height: 1.1; }
+
+    .sg-brand-status {
       font-family: var(--font-mono);
       font-size: 9px;
       color: var(--color-text-faint);
-      text-align: center;
     }
 
-    /* Radius visuals */
-    .radius-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: flex-end;
-    }
-    .radius-box {
-      width: 64px;
-      height: 64px;
-      background: var(--color-accent-dim);
-      border: 1.5px solid var(--color-accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* ── Main content area ───────────────────────── */
+    .sg-main {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      height: 100vh;
     }
 
-    /* Hero */
-    .sg-hero {
-      padding: 80px 0 64px;
+    .sg-panel {
+      max-width: 752px;
+      margin: 0 auto;
+      padding: 48px 32px 96px;
     }
-    .sg-hero-eyebrow {
+    .sg-panel[hidden] { display: none; }
+
+    /* ── Page header ─────────────────────────────── */
+    .sg-page-eyebrow {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--color-accent);
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
-    .sg-hero-title {
+
+    .sg-page-title {
       font-family: var(--font-display);
-      font-size: clamp(48px, 6vw, 80px);
+      font-size: 40px;
       font-weight: 700;
+      letter-spacing: -0.03em;
       line-height: 1.0;
-      letter-spacing: -0.04em;
-      color: var(--color-white);
-      margin-bottom: 16px;
+      color: var(--color-text);
+      margin-bottom: 12px;
     }
-    .sg-hero-sub {
-      font-size: var(--text-lg);
+
+    .sg-page-desc {
+      font-size: var(--text-md);
       font-weight: var(--weight-light);
       color: var(--color-text-muted);
+      line-height: 1.65;
       max-width: 520px;
-      line-height: 1.6;
-      margin-bottom: 32px;
+      margin-bottom: 48px;
     }
-    .sg-load-order {
+
+    /* ── Section dividers within panels ─────────── */
+    .sg-h2 {
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-faint);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border-s);
+      margin-bottom: 24px;
+      margin-top: 48px;
+    }
+    .sg-h2:first-of-type { margin-top: 0; }
+
+    /* ── Placeholder state (undocumented sections) ─ */
+    .sg-placeholder {
+      border: 1px dashed var(--color-border-s);
+      border-radius: var(--r);
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .sg-placeholder-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--color-border);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-faint);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    .sg-placeholder-title {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .sg-placeholder-desc {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-light);
+      color: var(--color-text-faint);
+      max-width: 360px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Brand usage tags ────────────────────────── */
+    .sg-brand-tags {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: visible;
+    }
+    .sg-brand-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: default;
+    }
+    .sg-brand-dot::after {
+      content: attr(data-brand);
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%) translateY(3px);
+      padding: 3px 7px;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      z-index: 10;
+    }
+    .sg-brand-dot:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .sg-token-row--unused { opacity: 0.35; }
+
+    /* ── Token rows ──────────────────────────────── */
+    .sg-token-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border-xs);
+    }
+    .sg-token-row:last-child { border-bottom: none; }
+
+    .sg-token-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-accent);
+      width: 160px;
+      flex-shrink: 0;
+    }
+
+    .sg-token-sample {
+      flex: 1;
+      color: var(--color-text);
+      line-height: 1.2;
+    }
+
+    .sg-token-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-faint);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── Color swatches ──────────────────────────── */
+    .sg-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .sg-swatch {
+      border-radius: var(--r-sm);
+      border: 1px solid var(--color-border-s);
+      overflow: hidden;
+    }
+
+    .sg-swatch-color { height: 52px; }
+
+    .sg-swatch-info {
+      padding: 8px 10px;
+      background: var(--color-surface);
+    }
+
+    .sg-swatch-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-muted);
+      margin-bottom: 1px;
+    }
+
+    .sg-swatch-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-faint);
+    }
+
+    /* ── Preview blocks ──────────────────────────── */
+    .sg-preview {
+      border: 1px solid var(--color-border-s);
+      border-radius: var(--r);
+      padding: 32px;
+      background: var(--color-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .sg-preview--col { flex-direction: column; align-items: flex-start; }
+    .sg-preview--sm  { padding: 24px; }
+
+    /* ── Scale visuals ───────────────────────────── */
+    .sg-scale-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .sg-scale-block { background: var(--color-accent-dim); border: 1px solid var(--color-accent); }
+    .sg-scale-label { font-family: var(--font-mono); font-size: 9px; color: var(--color-text-faint); text-align: center; }
+
+    /* ── Code block ──────────────────────────────── */
+    .sg-code {
       background: var(--color-surface);
       border: 1px solid var(--color-border-s);
       border-radius: var(--r-sm);
@@ -281,411 +440,1156 @@
       font-size: 12px;
       color: var(--color-text-muted);
       line-height: 2;
-      max-width: 560px;
+      overflow-x: auto;
+      margin-bottom: 24px;
     }
-    .sg-load-order .comment { color: var(--color-text-faint); }
-    .sg-load-order .tag     { color: var(--color-accent); }
-    .sg-load-order .attr    { color: var(--color-text-muted); }
-    .sg-load-order .val     { color: var(--color-text); }
+    .sg-code .c { color: var(--color-text-faint); }
+    .sg-code .t { color: var(--color-accent); }
+    .sg-code .v { color: var(--color-text); }
 
-    /* Footer */
-    .sg-footer {
-      margin-top: 96px;
-      padding: 32px 0 48px;
-      border-top: 1px solid var(--color-border-s);
+    /* ── Brand panel layout ──────────────────────── */
+    .sg-brand-header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px;
+      border: 1px solid var(--color-border-s);
+      border-radius: var(--r);
+      margin-bottom: 32px;
+      background: var(--color-surface);
     }
-    .sg-footer-left {
+
+    .sg-brand-swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--r-sm);
+      flex-shrink: 0;
+    }
+
+    .sg-brand-info-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .sg-brand-info-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-faint);
+      margin-bottom: 6px;
+    }
+
+    .sg-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: var(--r-pill);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      margin-right: 4px;
+    }
+
+    .sg-inherit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sg-inherit-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: var(--r-sm);
+      background: var(--color-surface-2);
+      font-size: var(--text-sm);
+    }
+
+    .sg-inherit-icon {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      width: 16px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sg-inherit-name { color: var(--color-text); font-weight: 400; }
+
+    .sg-inherit-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-faint);
+      margin-left: auto;
+    }
+
+    /* ── Intro cards ─────────────────────────────── */
+    .sg-cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sg-intro-card {
+      border: 1px solid var(--color-border-s);
+      border-radius: var(--r);
+      padding: 20px 22px;
+      cursor: pointer;
+      transition: border-color var(--duration-base), background var(--duration-base);
+    }
+    .sg-intro-card:hover { border-color: var(--color-border); background: var(--color-surface); }
+
+    .sg-intro-card-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+    }
+
+    .sg-intro-card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .sg-intro-card-desc {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-light);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── Font blocks ─────────────────────────────── */
+    .sg-font-block {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--color-border-s);
+    }
+    .sg-font-block:last-child { border-bottom: none; }
+
+    .sg-font-sample {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      margin-bottom: 8px;
+    }
+
+    .sg-font-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .sg-font-meta-item {
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--color-text-faint);
     }
-    .sg-footer-left strong {
-      color: var(--color-accent);
-      font-weight: 400;
+    .sg-font-meta-item span { color: var(--color-text-muted); }
+
+    /* ── Mobile ──────────────────────────────────── */
+    .sg-mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: var(--z-nav);
+      height: 52px;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border-s);
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .sg-mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: var(--z-nav);
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border-s);
+      height: 56px;
+    }
+
+    .sg-mobile-nav-inner { display: flex; height: 100%; }
+
+    .sg-mobile-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: color var(--duration-fast);
+    }
+    .sg-mobile-tab.active { color: var(--color-accent); }
+    .sg-mobile-tab svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; }
+
+    @media (max-width: 768px) {
+      .sg-sidebar       { display: none; }
+      .sg-mobile-nav    { display: flex; }
+      .sg-mobile-topbar { display: flex; }
+      .sg-main          { height: calc(100vh - 52px - 56px); padding-top: 52px; }
+      .sg-panel         { padding: 32px 20px 48px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav class="sg-nav">
-    <div style="display:flex;align-items:center;gap:0">
-      <span class="sg-logo">Ov<span>ally</span></span>
-      <span class="sg-version">v1.0</span>
+  <!-- Mobile top bar -->
+  <div class="sg-mobile-topbar">
+    <span style="font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-0.02em;color:var(--color-text);">Ov<span style="color:var(--color-accent);">ally</span></span>
+    <div style="display:flex;gap:3px;">
+      <button class="sg-brand-btn active" data-b="ovasys" onclick="setBrand('ovasys')" style="width:auto;padding:4px 10px;border-radius:var(--r-pill);font-size:11px;">Ovasys</button>
+      <button class="sg-brand-btn" data-b="redlyne" onclick="setBrand('redlyne')" style="width:auto;padding:4px 10px;border-radius:var(--r-pill);font-size:11px;">Redlyne</button>
+      <button class="sg-brand-btn" data-b="scai" onclick="setBrand('scai')" style="width:auto;padding:4px 10px;border-radius:var(--r-pill);font-size:11px;">SCAI</button>
     </div>
-    <div class="sg-nav-right">
-      <div class="theme-switcher" role="group" aria-label="Theme switcher">
-        <button class="theme-btn active" data-theme="ovasys" onclick="setTheme('ovasys')">Ovasys</button>
-        <button class="theme-btn" data-theme="redlyne" onclick="setTheme('redlyne')">Redlyne</button>
-        <button class="theme-btn" data-theme="scai" onclick="setTheme('scai')">SCAI</button>
+  </div>
+
+
+  <div class="sg-layout">
+
+    <!-- ══ SIDEBAR ══════════════════════════════════ -->
+    <aside class="sg-sidebar">
+
+      <div class="sg-sidebar-header">
+        <p class="sg-wordmark">Ov<span>ally</span></p>
+        <p class="sg-tagline">Ovasys Design System<br>v1.0</p>
       </div>
-    </div>
-  </nav>
 
+      <nav class="sg-nav" aria-label="Design system navigation">
 
-  <main>
+        <div class="sg-nav-group open" data-group="system">
+          <button class="sg-nav-group-header" onclick="toggleGroup('system')">
+            System
+            <svg class="sg-nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,3.5 5,6.5 8,3.5"/></svg>
+          </button>
+          <div class="sg-nav-subnav">
+            <a class="sg-nav-sublink active" data-panel="introduction" onclick="navigate('introduction')">Introduction</a>
+          </div>
+        </div>
 
-    <!-- HERO -->
-    <div class="sg-hero">
-      <p class="sg-hero-eyebrow">Ovasys Design System</p>
-      <h1 class="sg-hero-title">Ovally</h1>
-      <p class="sg-hero-sub">Brand-invariant foundations. One core. Three themes. Extend with a project layer.</p>
-      <div class="sg-load-order">
-        <span class="comment">&lt;!-- 1. Core — always --&gt;</span><br>
-        <span class="tag">&lt;link</span> <span class="attr">href=</span><span class="val">"ovasys-core.css"</span> <span class="tag">/&gt;</span><br>
-        <span class="comment">&lt;!-- 2. Theme — pick one --&gt;</span><br>
-        <span class="tag">&lt;link</span> <span class="attr">href=</span><span class="val">"themes/theme-ovasys.css"</span> <span class="tag">/&gt;</span><br>
-        <span class="comment">&lt;!-- 3. Project — your custom layer --&gt;</span><br>
-        <span class="tag">&lt;link</span> <span class="attr">href=</span><span class="val">"your-project.css"</span> <span class="tag">/&gt;</span>
+        <div class="sg-nav-group" data-group="foundations">
+          <button class="sg-nav-group-header" onclick="toggleGroup('foundations')">
+            Foundations
+            <svg class="sg-nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,3.5 5,6.5 8,3.5"/></svg>
+          </button>
+          <div class="sg-nav-subnav">
+            <a class="sg-nav-sublink" data-panel="typography" onclick="navigate('typography')">Typography</a>
+            <a class="sg-nav-sublink" data-panel="color" onclick="navigate('color')">Color</a>
+            <a class="sg-nav-sublink" data-panel="scale" onclick="navigate('scale')">Scale</a>
+          </div>
+        </div>
+
+        <div class="sg-nav-group" data-group="components">
+          <button class="sg-nav-group-header" onclick="toggleGroup('components')">
+            Components
+            <svg class="sg-nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,3.5 5,6.5 8,3.5"/></svg>
+          </button>
+          <div class="sg-nav-subnav">
+            <a class="sg-nav-sublink" data-panel="buttons" onclick="navigate('buttons')">Buttons</a>
+            <a class="sg-nav-sublink" data-panel="cards" onclick="navigate('cards')">Cards</a>
+            <a class="sg-nav-sublink" data-panel="badges" onclick="navigate('badges')">Badges & Labels</a>
+            <a class="sg-nav-sublink" data-panel="forms" onclick="navigate('forms')">Forms</a>
+          </div>
+        </div>
+
+        <div class="sg-nav-group" data-group="brands">
+          <button class="sg-nav-group-header" onclick="toggleGroup('brands')">
+            Brands
+            <svg class="sg-nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,3.5 5,6.5 8,3.5"/></svg>
+          </button>
+          <div class="sg-nav-subnav">
+            <a class="sg-nav-sublink" data-panel="brand-ovasys" onclick="navigate('brand-ovasys')">Ovasys</a>
+            <a class="sg-nav-sublink" data-panel="brand-scai" onclick="navigate('brand-scai')">STEM / SCAI</a>
+            <a class="sg-nav-sublink" data-panel="brand-redlyne" onclick="navigate('brand-redlyne')">Redlyne</a>
+            <a class="sg-nav-sublink" data-panel="brand-olafakomi" onclick="navigate('brand-olafakomi')">Ola Fakomi</a>
+          </div>
+        </div>
+
+        <div class="sg-nav-group" data-group="use-cases">
+          <button class="sg-nav-group-header" onclick="toggleGroup('use-cases')">
+            Use Cases
+            <svg class="sg-nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,3.5 5,6.5 8,3.5"/></svg>
+          </button>
+          <div class="sg-nav-subnav">
+            <a class="sg-nav-sublink" data-panel="newsletter" onclick="navigate('newsletter')">Newsletter</a>
+            <a class="sg-nav-sublink" data-panel="social" onclick="navigate('social')">Social Media</a>
+            <a class="sg-nav-sublink" data-panel="ui-product" onclick="navigate('ui-product')">UI Product</a>
+            <a class="sg-nav-sublink" data-panel="motion" onclick="navigate('motion')">Motion & Video</a>
+            <a class="sg-nav-sublink" data-panel="documents" onclick="navigate('documents')">Documents</a>
+            <a class="sg-nav-sublink" data-panel="slide-decks" onclick="navigate('slide-decks')">Slide Decks</a>
+            <a class="sg-nav-sublink" data-panel="websites" onclick="navigate('websites')">Website Designs</a>
+          </div>
+        </div>
+
+      </nav>
+
+      <!-- Brand switcher -->
+      <div class="sg-sidebar-footer">
+        <p class="sg-brand-label">Preview brand</p>
+        <div>
+          <button class="sg-brand-btn active" data-b="ovasys" onclick="setBrand('ovasys')">
+            <span class="sg-brand-dot" style="background:#BAA3FD;"></span>
+            <div class="sg-brand-meta">
+              <span class="sg-brand-name">Ovasys</span>
+              <span class="sg-brand-status">Parent brand</span>
+            </div>
+          </button>
+          <button class="sg-brand-btn" data-b="scai" onclick="setBrand('scai')">
+            <span class="sg-brand-dot" style="background:#C96442;"></span>
+            <div class="sg-brand-meta">
+              <span class="sg-brand-name">STEM / SCAI</span>
+              <span class="sg-brand-status">Light · terracotta</span>
+            </div>
+          </button>
+          <button class="sg-brand-btn" data-b="redlyne" onclick="setBrand('redlyne')">
+            <span class="sg-brand-dot" style="background:#0D99FF;"></span>
+            <div class="sg-brand-meta">
+              <span class="sg-brand-name">Redlyne</span>
+              <span class="sg-brand-status">Dark · blue</span>
+            </div>
+          </button>
+          <button class="sg-brand-btn placeholder-brand" data-b="olafakomi" title="Brand tokens being finalised">
+            <span class="sg-brand-dot" style="background:#C9A96E;border:1px dashed rgba(201,169,110,0.5);"></span>
+            <div class="sg-brand-meta">
+              <span class="sg-brand-name">Ola Fakomi</span>
+              <span class="sg-brand-status">In progress</span>
+            </div>
+          </button>
+        </div>
       </div>
-    </div>
+
+    </aside>
 
 
-    <!-- TYPOGRAPHY -->
-    <section class="sg-section" id="typography">
-      <p class="sg-section-title">01</p>
-      <h2 class="sg-section-heading">Typography</h2>
+    <!-- ══ MAIN ══════════════════════════════════════ -->
+    <main class="sg-main">
 
-      <div class="sg-block">
-        <p class="sg-block-label">Font Families</p>
-        <div class="sg-preview sg-preview--col" style="gap:24px;">
-          <div>
-            <p style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--color-white);letter-spacing:-0.03em;line-height:1.1;">Glegoo — Display</p>
-            <p style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);margin-top:4px;">--font-display · Headlines, big numbers, section titles</p>
+
+      <!-- ─ INTRODUCTION ───────────────────────────── -->
+      <div class="sg-panel" id="panel-introduction">
+        <p class="sg-page-eyebrow">Ovasys Design System</p>
+        <h1 class="sg-page-title">Ovally</h1>
+        <p class="sg-page-desc">The single design system for every Ovasys product and sub-brand. One core. Each brand adds its own color and type layer. Use cases like newsletter and social share the same foundation.</p>
+
+        <p class="sg-h2">Company structure</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:40px;">
+          <!-- Ovasys parent -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--color-border);border-radius:var(--r-sm);background:var(--color-surface);">
+            <span style="width:10px;height:10px;border-radius:50%;background:#BAA3FD;flex-shrink:0;"></span>
+            <div>
+              <p style="font-size:var(--text-sm);font-weight:500;color:var(--color-text);">Ovasys <span style="font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--color-text-faint);margin-left:6px;">ovasys.co</span></p>
+              <p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);">Parent brand · Design agency · Owns the Ovally design system</p>
+            </div>
           </div>
-          <div>
-            <p style="font-family:var(--font-body);font-size:22px;font-weight:300;color:var(--color-white);letter-spacing:-0.01em;">Funnel Sans — Body</p>
-            <p style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);margin-top:4px;">--font-body · Body copy, labels, buttons, UI text</p>
+          <!-- Sub-brands indented -->
+          <div style="padding-left:20px;display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--color-border-s);border-radius:var(--r-sm);">
+              <span style="width:8px;height:8px;border-radius:50%;background:#C96442;flex-shrink:0;"></span>
+              <div>
+                <p style="font-size:var(--text-sm);color:var(--color-text);">STEM / SCAI <span style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-left:6px;">Sub-brand</span></p>
+                <p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);">STEM Connect Attendee Index · Light theme · Closely follows Ovally</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--color-border-s);border-radius:var(--r-sm);">
+              <span style="width:8px;height:8px;border-radius:50%;background:#0D99FF;flex-shrink:0;"></span>
+              <div>
+                <p style="font-size:var(--text-sm);color:var(--color-text);">Redlyne <span style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-left:6px;">Sub-brand</span></p>
+                <p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);">Design tool built under Ovasys · Dark · Blue accent · Closely follows Ovally</p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--color-border-s);border-radius:var(--r-sm);">
+              <span style="width:8px;height:8px;border-radius:50%;background:#C9A96E;border:1px dashed rgba(201,169,110,0.5);flex-shrink:0;"></span>
+              <div>
+                <p style="font-size:var(--text-sm);color:var(--color-text);">Ola Fakomi <span style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-left:6px;">Personal brand · In progress</span></p>
+                <p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);">olafakomi.com · Lead designer · Distinct fonts + additional font · Some Ovally components</p>
+              </div>
+            </div>
           </div>
-          <div>
-            <p style="font-family:var(--font-mono);font-size:18px;color:var(--color-white);">Geist Mono — Mono</p>
-            <p style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);margin-top:4px;">--font-mono · Code, data tags, eyebrow labels</p>
+        </div>
+
+        <p class="sg-h2">Load order</p>
+        <div class="sg-code">
+<span class="c">&lt;!-- Fonts --&gt;</span>
+<span class="t">&lt;link</span> href=<span class="v">"https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&amp;family=Funnel+Sans:ital,wdth,wght@0,75..125,300..800;1,75..125,300..800&amp;family=Geist+Mono:wght@400;500&amp;display=swap"</span> <span class="t">/&gt;</span>
+
+<span class="c">&lt;!-- 1. Ovally core — always, every project --&gt;</span>
+<span class="t">&lt;link</span> href=<span class="v">"ovasys-core.css"</span> <span class="t">/&gt;</span>
+
+<span class="c">&lt;!-- 2. Brand — pick one --&gt;</span>
+<span class="t">&lt;link</span> href=<span class="v">"brands/brand-ovasys.css"</span>    <span class="c">&lt;!-- Ovasys parent site --&gt;</span> <span class="t">/&gt;</span>
+<span class="t">&lt;link</span> href=<span class="v">"brands/brand-scai.css"</span>      <span class="c">&lt;!-- STEM / SCAI project --&gt;</span> <span class="t">/&gt;</span>
+<span class="t">&lt;link</span> href=<span class="v">"brands/brand-redlyne.css"</span>   <span class="c">&lt;!-- Redlyne tool --&gt;</span> <span class="t">/&gt;</span>
+<span class="t">&lt;link</span> href=<span class="v">"brands/brand-olafakomi.css"</span> <span class="c">&lt;!-- Ola Fakomi personal brand --&gt;</span> <span class="t">/&gt;</span>
+
+<span class="c">&lt;!-- 3. Project custom layer --&gt;</span>
+<span class="t">&lt;link</span> href=<span class="v">"your-project.css"</span> <span class="t">/&gt;</span>
+        </div>
+
+        <p class="sg-h2">Explore</p>
+        <div class="sg-cards-2">
+          <div class="sg-intro-card" onclick="navigate('typography')">
+            <p class="sg-intro-card-label">Foundations</p>
+            <p class="sg-intro-card-title">Typography</p>
+            <p class="sg-intro-card-desc">Glegoo, Funnel Sans, Geist Mono. Full type scale.</p>
+          </div>
+          <div class="sg-intro-card" onclick="navigate('color')">
+            <p class="sg-intro-card-label">Foundations</p>
+            <p class="sg-intro-card-title">Color</p>
+            <p class="sg-intro-card-desc">Semantic tokens. Switch brand above to preview.</p>
+          </div>
+          <div class="sg-intro-card" onclick="navigate('brand-ovasys')">
+            <p class="sg-intro-card-label">Brands</p>
+            <p class="sg-intro-card-title">Brands</p>
+            <p class="sg-intro-card-desc">Ovasys, SCAI, Redlyne, Ola Fakomi — each documented.</p>
+          </div>
+          <div class="sg-intro-card" onclick="navigate('newsletter')">
+            <p class="sg-intro-card-label">Use Cases</p>
+            <p class="sg-intro-card-title">Use Cases</p>
+            <p class="sg-intro-card-desc">Newsletter and social media design — in progress.</p>
           </div>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Type Scale — Display (Glegoo)</p>
-        <div class="sg-preview sg-preview--col" style="gap:0;padding:24px 32px;">
-          <div class="type-row">
-            <span class="type-row-label">--text-8xl</span>
-            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-8xl);font-weight:700;letter-spacing:-0.05em;line-height:1;">Aa</span>
+
+      <!-- ─ TYPOGRAPHY ──────────────────────────────── -->
+      <div class="sg-panel" id="panel-typography" hidden>
+        <p class="sg-page-eyebrow">Foundations</p>
+        <h1 class="sg-page-title">Typography</h1>
+        <p class="sg-page-desc">Three font families, one type scale. Glegoo anchors headlines. Funnel Sans carries the UI. Geist Mono handles data and labels.</p>
+
+        <p class="sg-h2">Font families</p>
+        <div>
+          <div class="sg-font-block">
+            <p class="sg-font-sample" style="font-family:var(--font-display);font-weight:700;letter-spacing:-0.03em;">Glegoo</p>
+            <div class="sg-font-meta">
+              <p class="sg-font-meta-item">Token <span>--font-display</span></p>
+              <p class="sg-font-meta-item">Role <span>Headlines, section titles, big numbers</span></p>
+              <p class="sg-font-meta-item">Weights <span>400, 700</span></p>
+              <p class="sg-font-meta-item">Used by <span class="sg-brand-tags" style="display:inline-flex;vertical-align:middle;margin-left:2px;"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span></p>
+            </div>
           </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-7xl</span>
-            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-7xl);font-weight:700;letter-spacing:-0.04em;line-height:1;">Aa</span>
+          <div class="sg-font-block">
+            <p class="sg-font-sample" style="font-family:var(--font-body);font-weight:300;letter-spacing:-0.01em;">Funnel Sans</p>
+            <div class="sg-font-meta">
+              <p class="sg-font-meta-item">Token <span>--font-body, --font-label</span></p>
+              <p class="sg-font-meta-item">Role <span>Body copy, UI labels, buttons</span></p>
+              <p class="sg-font-meta-item">Weights <span>300–800, variable</span></p>
+              <p class="sg-font-meta-item">Used by <span class="sg-brand-tags" style="display:inline-flex;vertical-align:middle;margin-left:2px;"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span></p>
+            </div>
           </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-6xl</span>
-            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-6xl);font-weight:700;letter-spacing:-0.03em;line-height:1.1;">Section Title</span>
+          <div class="sg-font-block">
+            <p class="sg-font-sample" style="font-family:var(--font-mono);font-size:clamp(22px,3vw,34px);">Geist Mono</p>
+            <div class="sg-font-meta">
+              <p class="sg-font-meta-item">Token <span>--font-mono</span></p>
+              <p class="sg-font-meta-item">Role <span>Code, data tags, eyebrow labels, token names</span></p>
+              <p class="sg-font-meta-item">Weights <span>400, 500</span></p>
+              <p class="sg-font-meta-item">Used by <span class="sg-brand-tags" style="display:inline-flex;vertical-align:middle;margin-left:2px;"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span><span class="sg-brand-dot" style="background:#0D99FF;" data-brand="Redlyne"></span></span></p>
+            </div>
           </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-4xl</span>
-            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:700;letter-spacing:-0.02em;">Card Headline</span>
-          </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-3xl</span>
-            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:700;">Sub-heading</span>
-          </div>
+        </div>
+
+        <p class="sg-h2">Type scale — Display (Glegoo)</p>
+        <div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-7xl</span><span class="sg-token-sample" style="font-family:var(--font-display);font-size:var(--text-7xl);font-weight:700;letter-spacing:-0.04em;line-height:1;">Deck Display</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span><span class="sg-token-value">60px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-6xl</span><span class="sg-token-sample" style="font-family:var(--font-display);font-size:var(--text-6xl);font-weight:700;letter-spacing:-0.03em;line-height:1.05;">Page Title</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span><span class="sg-token-value">48px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-5xl</span><span class="sg-token-sample" style="font-family:var(--font-display);font-size:var(--text-5xl);font-weight:700;letter-spacing:-0.03em;line-height:1.1;">Blog Title</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span></span><span class="sg-token-value">40px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-heading</span><span class="sg-token-sample" style="font-family:var(--font-display);font-size:var(--text-heading);font-weight:700;letter-spacing:-0.02em;">Section Heading</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#7B72FF;" data-brand="Ola Fakomi"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span><span class="sg-token-value">36px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-4xl</span><span class="sg-token-sample" style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:700;letter-spacing:-0.02em;">Card Headline</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span><span class="sg-token-value">32px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-3xl</span><span class="sg-token-sample" style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:700;">Section Heading</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span><span class="sg-token-value">24px</span></div>
+        </div>
+
+        <p class="sg-h2">Type scale — Body (Funnel Sans)</p>
+        <div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-xl · 400</span><span class="sg-token-sample" style="font-size:var(--text-xl);font-weight:400;">The quick brown fox jumps over the lazy dog.</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span></span><span class="sg-token-value">18px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-lg · 300</span><span class="sg-token-sample" style="font-size:var(--text-lg);font-weight:300;">The quick brown fox jumps over the lazy dog.</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span><span class="sg-brand-dot" style="background:#7B72FF;" data-brand="Ola Fakomi"></span></span><span class="sg-token-value">16px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-base · 300</span><span class="sg-token-sample" style="font-size:var(--text-base);font-weight:300;">The quick brown fox jumps over the lazy dog.</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span><span class="sg-brand-dot" style="background:#0D99FF;" data-brand="Redlyne"></span><span class="sg-brand-dot" style="background:#7B72FF;" data-brand="Ola Fakomi"></span></span><span class="sg-token-value">14px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-sm · 300</span><span class="sg-token-sample" style="font-size:var(--text-sm);font-weight:300;color:var(--color-text-muted);">The quick brown fox jumps over the lazy dog.</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span><span class="sg-brand-dot" style="background:#0D99FF;" data-brand="Redlyne"></span><span class="sg-brand-dot" style="background:#7B72FF;" data-brand="Ola Fakomi"></span></span><span class="sg-token-value">13px</span></div>
+          <div class="sg-token-row"><span class="sg-token-name">--text-xs · LABEL</span><span class="sg-token-sample" style="font-size:var(--text-xs);font-weight:400;letter-spacing:0.10em;text-transform:uppercase;color:var(--color-text-muted);">Uppercase label</span><span class="sg-brand-tags"><span class="sg-brand-dot" style="background:#BAA3FD;" data-brand="Ovasys"></span><span class="sg-brand-dot" style="background:#C96442;" data-brand="SCAI"></span><span class="sg-brand-dot" style="background:#0D99FF;" data-brand="Redlyne"></span><span class="sg-brand-dot" style="background:#7B72FF;" data-brand="Ola Fakomi"></span></span><span class="sg-token-value">11px</span></div>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Type Scale — Body (Funnel Sans)</p>
-        <div class="sg-preview sg-preview--col" style="gap:0;padding:24px 32px;">
-          <div class="type-row">
-            <span class="type-row-label">--text-xl  · 400</span>
-            <span class="type-row-sample" style="font-size:var(--text-xl);font-weight:400;">The quick brown fox jumps over the lazy dog.</span>
-          </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-lg  · 300</span>
-            <span class="type-row-sample" style="font-size:var(--text-lg);font-weight:300;">The quick brown fox jumps over the lazy dog.</span>
-          </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-base · 300</span>
-            <span class="type-row-sample" style="font-size:var(--text-base);font-weight:300;">The quick brown fox jumps over the lazy dog.</span>
-          </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-sm  · 300</span>
-            <span class="type-row-sample" style="font-size:var(--text-sm);font-weight:300;color:var(--color-text-muted);">The quick brown fox jumps over the lazy dog.</span>
-          </div>
-          <div class="type-row">
-            <span class="type-row-label">--text-xs  · 400 ·  LABEL</span>
-            <span class="type-row-sample" style="font-size:var(--text-xs);font-weight:400;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);">Section Label</span>
-          </div>
+
+      <!-- ─ COLOR ───────────────────────────────────── -->
+      <div class="sg-panel" id="panel-color" hidden>
+        <p class="sg-page-eyebrow">Foundations</p>
+        <h1 class="sg-page-title">Color</h1>
+        <p class="sg-page-desc">Semantic tokens — not raw values. Components reference tokens, brand files supply the values. Switch brand in the sidebar to preview each palette.</p>
+
+        <p class="sg-h2">Backgrounds & Surfaces</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-bg)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-bg</p><p class="sg-swatch-label">Page background</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-surface)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-surface</p><p class="sg-swatch-label">Card surface</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-surface-2)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-surface-2</p><p class="sg-swatch-label">Elevated / nav</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-surface-3)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-surface-3</p><p class="sg-swatch-label">Hover</p></div></div>
         </div>
-      </div>
-    </section>
 
+        <p class="sg-h2">Accent</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-accent)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-accent</p><p class="sg-swatch-label">Primary accent</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-accent-dim)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-accent-dim</p><p class="sg-swatch-label">Fill / glow</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-accent-hover)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-accent-hover</p><p class="sg-swatch-label">Hover state</p></div></div>
+        </div>
 
-    <!-- COLOR -->
-    <section class="sg-section" id="color">
-      <p class="sg-section-title">02</p>
-      <h2 class="sg-section-heading">Color</h2>
-      <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:32px;margin-top:-24px;">Switch the theme above to see each palette.</p>
+        <p class="sg-h2">Text</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-text)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-text</p><p class="sg-swatch-label">Primary</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-text-muted)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-text-muted</p><p class="sg-swatch-label">Secondary</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-text-faint)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-text-faint</p><p class="sg-swatch-label">Tertiary</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-text-ghost)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-text-ghost</p><p class="sg-swatch-label">Decorative</p></div></div>
+        </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Backgrounds & Surfaces</p>
-        <div class="swatch-grid">
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-bg)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-bg</p><p class="swatch-value">Page background</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-surface)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-surface</p><p class="swatch-value">Card surface</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-surface-2)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-surface-2</p><p class="swatch-value">Elevated / nav</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-surface-3)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-surface-3</p><p class="swatch-value">Hover state</p></div>
-          </div>
+        <p class="sg-h2">Borders</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-border)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-border</p><p class="sg-swatch-label">Standard</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-border-s)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-border-s</p><p class="sg-swatch-label">Subtle</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:var(--color-border-xs)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">--color-border-xs</p><p class="sg-swatch-label">Ghost</p></div></div>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Accent</p>
-        <div class="swatch-grid">
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-accent)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-accent</p><p class="swatch-value">Primary accent</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-accent-dim)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-accent-dim</p><p class="swatch-value">Fill / glow</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-accent-hover)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-accent-hover</p><p class="swatch-value">Hover state</p></div>
-          </div>
+
+      <!-- ─ SCALE ───────────────────────────────────── -->
+      <div class="sg-panel" id="panel-scale" hidden>
+        <p class="sg-page-eyebrow">Foundations</p>
+        <h1 class="sg-page-title">Scale</h1>
+        <p class="sg-page-desc">Spacing, radius, layout and easing tokens. Every component uses these — never hardcoded values.</p>
+
+        <p class="sg-h2">Spacing</p>
+        <div class="sg-preview sg-preview--sm" style="align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-1);height:var(--space-1);"></div><span class="sg-scale-label">4<br>sp-1</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-2);height:var(--space-2);"></div><span class="sg-scale-label">8<br>sp-2</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-4);height:var(--space-4);"></div><span class="sg-scale-label">16<br>sp-4</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-6);height:var(--space-6);"></div><span class="sg-scale-label">24<br>sp-6</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-8);height:var(--space-8);"></div><span class="sg-scale-label">32<br>sp-8</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-10);height:var(--space-10);"></div><span class="sg-scale-label">40<br>sp-10</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-12);height:var(--space-12);"></div><span class="sg-scale-label">48<br>sp-12</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-16);height:var(--space-16);"></div><span class="sg-scale-label">64<br>sp-16</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:var(--space-20);height:var(--space-20);"></div><span class="sg-scale-label">80<br>sp-20</span></div>
+        </div>
+
+        <p class="sg-h2">Radius</p>
+        <div class="sg-preview sg-preview--sm" style="align-items:flex-end;flex-wrap:wrap;gap:20px;">
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:52px;height:52px;border-radius:var(--r-xs);"></div><span class="sg-scale-label">6px<br>--r-xs</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:52px;height:52px;border-radius:var(--r-sm);"></div><span class="sg-scale-label">8px<br>--r-sm</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:52px;height:52px;border-radius:var(--r);"></div><span class="sg-scale-label">16px<br>--r</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:52px;height:52px;border-radius:var(--r-lg);"></div><span class="sg-scale-label">24px<br>--r-lg</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:52px;height:52px;border-radius:var(--r-xl);"></div><span class="sg-scale-label">32px<br>--r-xl</span></div>
+          <div class="sg-scale-item"><div class="sg-scale-block" style="width:72px;height:36px;border-radius:var(--r-pill);"></div><span class="sg-scale-label">999px<br>--r-pill</span></div>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Text</p>
-        <div class="swatch-grid">
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-text)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-text</p><p class="swatch-value">Primary</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-text-muted)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-text-muted</p><p class="swatch-value">Secondary</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-text-faint)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-text-faint</p><p class="swatch-value">Tertiary</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-text-ghost)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-text-ghost</p><p class="swatch-value">Decorative</p></div>
-          </div>
-        </div>
-      </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Borders</p>
-        <div class="swatch-grid">
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-border)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-border</p><p class="swatch-value">Standard</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-border-s)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-border-s</p><p class="swatch-value">Subtle</p></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-color" style="background:var(--color-border-xs)"></div>
-            <div class="swatch-info"><p class="swatch-name">--color-border-xs</p><p class="swatch-value">Ghost</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <!-- ─ BUTTONS ─────────────────────────────────── -->
+      <div class="sg-panel" id="panel-buttons" hidden>
+        <p class="sg-page-eyebrow">Components</p>
+        <h1 class="sg-page-title">Buttons</h1>
+        <p class="sg-page-desc">Four variants covering every emphasis level. All extend <code style="font-family:var(--font-mono);font-size:12px;background:var(--color-surface-2);padding:2px 6px;border-radius:4px;">.btn</code>.</p>
 
+        <p class="sg-h2">.btn-primary — High emphasis</p>
+        <div class="sg-preview"><a href="#" class="btn btn-primary">Apply for a slot</a></div>
 
-    <!-- SCALE -->
-    <section class="sg-section" id="scale">
-      <p class="sg-section-title">03</p>
-      <h2 class="sg-section-heading">Scale</h2>
-
-      <div class="sg-block">
-        <p class="sg-block-label">Spacing</p>
-        <div class="sg-preview" style="align-items:flex-end;flex-wrap:wrap;gap:16px;">
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-1);height:var(--space-1);"></div><span class="scale-label">4<br>sp-1</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-2);height:var(--space-2);"></div><span class="scale-label">8<br>sp-2</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-4);height:var(--space-4);"></div><span class="scale-label">16<br>sp-4</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-6);height:var(--space-6);"></div><span class="scale-label">24<br>sp-6</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-8);height:var(--space-8);"></div><span class="scale-label">32<br>sp-8</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-10);height:var(--space-10);"></div><span class="scale-label">40<br>sp-10</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-12);height:var(--space-12);"></div><span class="scale-label">48<br>sp-12</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-16);height:var(--space-16);"></div><span class="scale-label">64<br>sp-16</span></div>
-          <div class="scale-item"><div class="scale-block" style="width:var(--space-20);height:var(--space-20);"></div><span class="scale-label">80<br>sp-20</span></div>
-        </div>
-      </div>
-
-      <div class="sg-block">
-        <p class="sg-block-label">Radius</p>
-        <div class="sg-preview" style="align-items:center;flex-wrap:wrap;gap:20px;">
-          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-xs);"></div><span class="scale-label">6px<br>--r-xs</span></div>
-          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-sm);"></div><span class="scale-label">8px<br>--r-sm</span></div>
-          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r);"></div><span class="scale-label">16px<br>--r</span></div>
-          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-lg);"></div><span class="scale-label">24px<br>--r-lg</span></div>
-          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-xl);"></div><span class="scale-label">32px<br>--r-xl</span></div>
-          <div class="scale-item"><div class="radius-box" style="width:80px;height:40px;border-radius:var(--r-pill);"></div><span class="scale-label">999px<br>--r-pill</span></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- COMPONENTS -->
-    <section class="sg-section" id="components">
-      <p class="sg-section-title">04</p>
-      <h2 class="sg-section-heading">Components</h2>
-
-      <div class="sg-block">
-        <p class="sg-block-label">Buttons</p>
+        <p class="sg-h2">.btn-ghost — Medium emphasis</p>
         <div class="sg-preview">
-          <a href="#" class="btn btn-primary">Primary button</a>
-          <a href="#" class="btn btn-ghost">
-            <span style="width:20px;height:20px;border-radius:4px;background:var(--color-accent-dim);display:inline-block;"></span>
-            Ghost button
-          </a>
-          <a href="#" class="btn btn-ghost-sm">Ghost SM</a>
-          <a href="#" class="btn btn-text">Text link →</a>
+          <a href="#" class="btn btn-ghost"><span style="width:20px;height:20px;border-radius:4px;background:var(--color-accent-dim);display:inline-block;"></span>Ghost button</a>
+        </div>
+
+        <p class="sg-h2">.btn-ghost-sm — Compact</p>
+        <div class="sg-preview"><a href="#" class="btn btn-ghost-sm">Ghost SM</a></div>
+
+        <p class="sg-h2">.btn-text &amp; .btn-link — Low emphasis</p>
+        <div class="sg-preview" style="gap:24px;">
+          <a href="#" class="btn btn-text">Read more →</a>
           <a href="#" class="btn btn-link">Muted link</a>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Cards</p>
-        <div class="sg-preview sg-preview--col" style="gap:12px;">
-          <div class="card card-bordered" style="width:100%;">
-            <p style="font-size:var(--text-sm);color:var(--color-text-muted);">.card-bordered — standard bordered card</p>
-          </div>
-          <div class="card card-subtle card-pad-sm" style="width:100%;">
-            <p style="font-size:var(--text-sm);color:var(--color-text-muted);">.card-subtle — subtle surface fill</p>
-          </div>
-          <div class="card card-bordered card-hover card-accent-bar card-pad" style="width:100%;cursor:pointer;">
-            <p style="font-size:var(--text-sm);color:var(--color-text-muted);">.card-hover + .card-accent-bar — hover to see accent underline</p>
-          </div>
-        </div>
+
+      <!-- ─ CARDS ───────────────────────────────────── -->
+      <div class="sg-panel" id="panel-cards" hidden>
+        <p class="sg-page-eyebrow">Components</p>
+        <h1 class="sg-page-title">Cards</h1>
+        <p class="sg-page-desc">Base card with modifier variants. Compose padding and hover utilities on top.</p>
+
+        <p class="sg-h2">.card-bordered</p>
+        <div class="card card-bordered card-pad"><p class="body-sm">Standard bordered card — transparent background, 1px border.</p></div>
+
+        <p class="sg-h2">.card-subtle</p>
+        <div class="card card-subtle card-pad"><p class="body-sm">Subtle surface card — filled background, lighter border.</p></div>
+
+        <p class="sg-h2">.card-hover + .card-accent-bar</p>
+        <div class="card card-bordered card-hover card-accent-bar card-pad" style="cursor:pointer;"><p class="body-sm">Hover to see accent underline animate in.</p></div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Badges & Labels</p>
-        <div class="sg-preview">
-          <span class="badge">Default badge</span>
-          <span class="badge badge-accent">Accent badge</span>
-          <span class="label" style="color:var(--color-accent);">Section label</span>
-          <span class="num-chip">01</span>
-          <span class="step-label">Step label</span>
-        </div>
-      </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Eyebrow Patterns</p>
+      <!-- ─ BADGES ──────────────────────────────────── -->
+      <div class="sg-panel" id="panel-badges" hidden>
+        <p class="sg-page-eyebrow">Components</p>
+        <h1 class="sg-page-title">Badges & Labels</h1>
+        <p class="sg-page-desc">Inline badges, eyebrow patterns and step/number chips for section structure and status display.</p>
+
+        <p class="sg-h2">Badges</p>
+        <div class="sg-preview"><span class="badge">Default</span><span class="badge badge-accent">Accent</span></div>
+
+        <p class="sg-h2">Eyebrow patterns</p>
         <div class="sg-preview sg-preview--col" style="gap:20px;">
-          <div class="eyebrow"><span class="label">Eyebrow label</span></div>
-          <div class="section-eyebrow"><span class="label">Section eyebrow</span></div>
-          <span class="eyebrow-mono">Mono eyebrow</span>
+          <div><p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-bottom:6px;">.eyebrow</p><div class="eyebrow"><span class="label">Eyebrow label</span></div></div>
+          <div><p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-bottom:6px;">.section-eyebrow</p><div class="section-eyebrow"><span class="label">Section eyebrow</span></div></div>
+          <div><p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-bottom:6px;">.eyebrow-mono</p><span class="eyebrow-mono">Mono eyebrow</span></div>
+        </div>
+
+        <p class="sg-h2">Number chips</p>
+        <div class="sg-preview"><span class="num-chip">01</span><span class="num-chip">02</span><span class="num-chip">03</span><span class="step-label">Step label</span></div>
+
+        <p class="sg-h2">Quote blocks</p>
+        <div class="sg-preview sg-preview--col" style="gap:14px;">
+          <blockquote class="blockquote">"The kind of product that makes you wonder why everything else is so complicated."</blockquote>
+          <blockquote class="blockquote blockquote-lg">"Larger pullquote for testimonials and featured quotes."</blockquote>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Quote Blocks</p>
-        <div class="sg-preview sg-preview--col" style="gap:16px;">
-          <blockquote class="blockquote">
-            "The kind of product that makes you wonder why everything else is so complicated."
-          </blockquote>
-          <blockquote class="blockquote blockquote-lg">
-            "Larger pullquote variant for testimonials and featured quotes."
-          </blockquote>
+
+      <!-- ─ FORMS ───────────────────────────────────── -->
+      <div class="sg-panel" id="panel-forms" hidden>
+        <p class="sg-page-eyebrow">Components</p>
+        <h1 class="sg-page-title">Forms</h1>
+        <p class="sg-page-desc">Form elements built on semantic tokens. Border transitions to accent on focus. Shared across all brands.</p>
+
+        <p class="sg-h2">Input</p>
+        <div class="sg-preview sg-preview--col" style="max-width:400px;">
+          <div class="form-field"><label class="form-label" for="sg-input">Event name</label><input class="form-input" id="sg-input" type="text" placeholder="Annual Tech Summit 2027" /></div>
+        </div>
+
+        <p class="sg-h2">Select</p>
+        <div class="sg-preview sg-preview--col" style="max-width:400px;">
+          <div class="form-field"><label class="form-label" for="sg-select">Event type</label><select class="form-select" id="sg-select"><option value="" disabled selected>Select event type</option><option>Conference</option><option>Summit</option></select></div>
+        </div>
+
+        <p class="sg-h2">Textarea</p>
+        <div class="sg-preview sg-preview--col" style="max-width:400px;">
+          <div class="form-field"><label class="form-label" for="sg-textarea">Brief</label><textarea class="form-textarea" id="sg-textarea" placeholder="Describe the project..."></textarea></div>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Dividers</p>
-        <div class="sg-preview sg-preview--col" style="gap:16px;">
-          <div style="width:100%;"><div class="divider"></div><p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-top:6px;">.divider</p></div>
-          <div style="width:100%;"><div class="divider-s"></div><p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-top:6px;">.divider-s</p></div>
-          <div style="display:flex;gap:24px;align-items:stretch;height:48px;">
-            <div class="divider-v"></div>
-            <div class="divider-v-s"></div>
+
+      <!-- ─ BRAND: OVASYS ───────────────────────────── -->
+      <div class="sg-panel" id="panel-brand-ovasys" hidden>
+        <p class="sg-page-eyebrow">Brands</p>
+        <h1 class="sg-page-title">Ovasys</h1>
+        <p class="sg-page-desc">The parent brand and design agency. Ovally was built from and for Ovasys. All other brands inherit from this baseline.</p>
+
+        <div class="sg-brand-header">
+          <span class="sg-brand-swatch" style="background:linear-gradient(135deg,#191919,#2a1f4a);border:1px solid rgba(186,163,253,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="width:16px;height:16px;border-radius:50%;background:#BAA3FD;"></span>
+          </span>
+          <div>
+            <p class="sg-brand-info-title">Ovasys</p>
+            <p class="sg-brand-info-sub">ovasys.co · Parent brand · Digital design agency</p>
+            <span class="sg-brand-pill">Dark</span>
+            <span class="sg-brand-pill">Purple accent</span>
+            <span class="sg-brand-pill">Closest to Ovally core</span>
           </div>
         </div>
+
+        <p class="sg-h2">What it uses from Ovally</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">All typography tokens</span><span class="sg-inherit-note">Glegoo + Funnel Sans + Geist Mono</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">All spacing &amp; radius tokens</span><span class="sg-inherit-note">Unchanged</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">All component classes</span><span class="sg-inherit-note">Buttons, cards, badges, forms</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">All animation utilities</span><span class="sg-inherit-note">.fi, .hover-lift, .grid-accordion</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">↻</span><span class="sg-inherit-name">Color tokens — brand file</span><span class="sg-inherit-note">brands/brand-ovasys.css</span></div>
+        </div>
+
+        <p class="sg-h2">Brand colors</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#191919"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Background</p><p class="sg-swatch-label">#191919</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#BAA3FD"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent</p><p class="sg-swatch-label">#BAA3FD</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:rgba(186,163,253,0.12)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent dim</p><p class="sg-swatch-label">rgba(186,163,253,.12)</p></div></div>
+        </div>
+
+        <p class="sg-h2">File</p>
+        <div class="sg-code"><span class="t">&lt;link</span> href=<span class="v">"brands/brand-ovasys.css"</span> <span class="t">/&gt;</span></div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Form Elements</p>
-        <div class="sg-preview sg-preview--col" style="gap:16px;max-width:480px;">
-          <div class="form-field">
-            <label class="form-label" for="sg-input">Input label</label>
-            <input class="form-input" id="sg-input" type="text" placeholder="Placeholder text" />
+
+      <!-- ─ BRAND: SCAI ──────────────────────────────── -->
+      <div class="sg-panel" id="panel-brand-scai" hidden>
+        <p class="sg-page-eyebrow">Brands</p>
+        <h1 class="sg-page-title">STEM / SCAI</h1>
+        <p class="sg-page-desc">The STEM Connect Attendee Index. A light, warm-ivory theme that closely follows Ovally with a terracotta accent. Tokens verified against <code style="font-family:var(--font-mono);font-size:0.85em;">eventModel/scai/app/globals.css</code>.</p>
+
+        <div class="sg-brand-header">
+          <span class="sg-brand-swatch" style="background:linear-gradient(135deg,hsl(56,20%,95%),hsl(50,12%,88%));border:1px solid hsl(50,15%,80%);display:flex;align-items:center;justify-content:center;">
+            <span style="width:16px;height:16px;border-radius:50%;background:#C96442;"></span>
+          </span>
+          <div>
+            <p class="sg-brand-info-title">STEM / SCAI</p>
+            <p class="sg-brand-info-sub">Sub-brand of Ovasys · STEM Connect Attendee Index</p>
+            <span class="sg-brand-pill">Light</span>
+            <span class="sg-brand-pill">Terracotta accent</span>
+            <span class="sg-brand-pill">Ovally fonts unchanged</span>
+            <span class="sg-brand-pill">Status colors</span>
           </div>
-          <div class="form-field">
-            <label class="form-label" for="sg-select">Select label</label>
-            <select class="form-select" id="sg-select">
-              <option value="" disabled selected>Select an option</option>
-              <option>Option one</option>
-              <option>Option two</option>
-            </select>
+        </div>
+
+        <p class="sg-h2">What it uses from Ovally</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">Funnel Sans (body) · Glegoo (headings)</span><span class="sg-inherit-note">Unchanged from core</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">JetBrains Mono</span><span class="sg-inherit-note">Data tags (1D, 7C etc.)</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">All spacing &amp; layout tokens</span><span class="sg-inherit-note">Unchanged</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">All component classes</span><span class="sg-inherit-note">Buttons, cards, badges, forms</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">↻</span><span class="sg-inherit-name">Color tokens — light palette</span><span class="sg-inherit-note">brands/brand-scai.css</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">+</span><span class="sg-inherit-name">Status colors</span><span class="sg-inherit-note">success, warning, danger</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">+</span><span class="sg-inherit-name">--color-border-strong</span><span class="sg-inherit-note">hsl(50 12% 80%) · input borders</span></div>
+        </div>
+
+        <p class="sg-h2">Colors</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(56,20%,95%);border:1px solid hsl(50,15%,86%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Background</p><p class="sg-swatch-label">#F5F4EE warm ivory</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#fff;border:1px solid hsl(50,15%,86%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Surface</p><p class="sg-swatch-label">#FFFFFF white</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(50,15%,86%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Border</p><p class="sg-swatch-label">#E4E1D6</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(50,12%,80%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Border strong</p><p class="sg-swatch-label">#D2CEC1 · inputs</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(15,56%,52%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent</p><p class="sg-swatch-label">#C96442 terracotta</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(15,55%,92%);border:1px solid hsl(50,15%,86%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent dim</p><p class="sg-swatch-label">#F6E3DA</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(40,5%,11%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Text</p><p class="sg-swatch-label">#1F1E1C</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(116,25%,39%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Success</p><p class="sg-swatch-label">#4F7A4A</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(36,72%,42%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Warning</p><p class="sg-swatch-label">#B7791F</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:hsl(10,65%,45%)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Danger</p><p class="sg-swatch-label">#B3412E</p></div></div>
+        </div>
+
+        <p class="sg-h2">File</p>
+        <div class="sg-code"><span class="t">&lt;link</span> href=<span class="v">"brands/brand-scai.css"</span> <span class="t">/&gt;</span></div>
+      </div>
+
+
+      <!-- ─ BRAND: REDLYNE ──────────────────────────── -->
+      <div class="sg-panel" id="panel-brand-redlyne" hidden>
+        <p class="sg-page-eyebrow">Brands</p>
+        <h1 class="sg-page-title">Redlyne</h1>
+        <p class="sg-page-desc">A design tool built under Ovasys. Dark/light modes with a blue accent. Tokens sourced directly from <code style="font-family:var(--font-mono);font-size:0.85em;">redline/src/entrypoints/content/style.css</code>.</p>
+
+        <div class="sg-brand-header">
+          <span class="sg-brand-swatch" style="background:linear-gradient(135deg,#1A1A1A,#1a2a3a);border:1px solid rgba(13,153,255,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="width:16px;height:16px;border-radius:50%;background:#0D99FF;"></span>
+          </span>
+          <div>
+            <p class="sg-brand-info-title">Redlyne</p>
+            <p class="sg-brand-info-sub">Sub-brand of Ovasys · Design tool (browser extension)</p>
+            <span class="sg-brand-pill">Dark + Light</span>
+            <span class="sg-brand-pill">Blue accent</span>
+            <span class="sg-brand-pill">Geist font</span>
+            <span class="sg-brand-pill">Status colors</span>
           </div>
-          <div class="form-field">
-            <label class="form-label" for="sg-textarea">Textarea label</label>
-            <textarea class="form-textarea" id="sg-textarea" placeholder="Longer text input..."></textarea>
+        </div>
+
+        <p class="sg-h2">What it uses from Ovally</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">Spacing &amp; radius tokens</span><span class="sg-inherit-note">Unchanged</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">Form element patterns</span><span class="sg-inherit-note">Full Ovally</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">↻</span><span class="sg-inherit-name">Font override — Geist</span><span class="sg-inherit-note">Set --font-body in project layer</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">↻</span><span class="sg-inherit-name">Color tokens — blue palette</span><span class="sg-inherit-note">brands/brand-redlyne.css</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">+</span><span class="sg-inherit-name">Status colors</span><span class="sg-inherit-note">success, warning, danger</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">+</span><span class="sg-inherit-name">Light mode</span><span class="sg-inherit-note">[data-brand="redlyne"][data-mode="light"]</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">+</span><span class="sg-inherit-name">Row hover &amp; changed-bg tokens</span><span class="sg-inherit-note">--color-row-hover · --color-changed-bg</span></div>
+        </div>
+
+        <p class="sg-h2">Dark mode colors</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#1A1A1A"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Background</p><p class="sg-swatch-label">#1A1A1A</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#2C2C2C;border:1px solid #3A3A3A"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Surface</p><p class="sg-swatch-label">#2C2C2C</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#3C3C3C"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Surface 3</p><p class="sg-swatch-label">#3C3C3C</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#0D99FF"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent</p><p class="sg-swatch-label">#0D99FF</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:rgba(13,153,255,0.15)"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent dim</p><p class="sg-swatch-label">rgba(13,153,255,.15)</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#EF4444"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Danger</p><p class="sg-swatch-label">#EF4444</p></div></div>
+        </div>
+
+        <p class="sg-h2">Light mode colors <span style="font-size:0.75em;opacity:0.5;font-weight:400;">[data-mode="light"]</span></p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#EBEBEB;border:1px solid #ddd"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Background</p><p class="sg-swatch-label">#EBEBEB</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#FFFFFF;border:1px solid #ddd"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Surface</p><p class="sg-swatch-label">#FFFFFF</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#F0F0F0;border:1px solid #ddd"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Surface 3</p><p class="sg-swatch-label">#F0F0F0</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#0B99FF"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent</p><p class="sg-swatch-label">#0B99FF</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#111111"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Text</p><p class="sg-swatch-label">#111111</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#FEE2E2;border:1px solid #ddd"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Danger dim</p><p class="sg-swatch-label">#FEE2E2</p></div></div>
+        </div>
+
+        <p class="sg-h2">File</p>
+        <div class="sg-code"><span class="t">&lt;link</span> href=<span class="v">"brands/brand-redlyne.css"</span> <span class="t">/&gt;</span></div>
+      </div>
+
+
+      <!-- ─ BRAND: OLA FAKOMI ───────────────────────── -->
+      <div class="sg-panel" id="panel-brand-olafakomi" hidden>
+        <p class="sg-page-eyebrow">Brands</p>
+        <h1 class="sg-page-title">Ola Fakomi</h1>
+        <p class="sg-page-desc">Personal brand of Ovasys lead designer. The most distinct brand — overrides both display and body fonts, and uses a three-color palette of electric blue, lavender, and coral alongside a dark background.</p>
+
+        <div class="sg-brand-header">
+          <span class="sg-brand-swatch" style="background:linear-gradient(135deg,#191919,#1c1c2a);border:1px solid rgba(123,114,255,0.3);display:flex;align-items:center;justify-content:center;gap:5px;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#7B72FF;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#FF7974;"></span>
+          </span>
+          <div>
+            <p class="sg-brand-info-title">Ola Fakomi</p>
+            <p class="sg-brand-info-sub">olafakomi.com · Personal brand · Lead Designer at Ovasys</p>
+            <span class="sg-brand-pill">Dark</span>
+            <span class="sg-brand-pill">Lavender + Coral</span>
+            <span class="sg-brand-pill">Bitcount Single</span>
+            <span class="sg-brand-pill">Unbounded</span>
           </div>
+        </div>
+
+        <p class="sg-h2">What it uses from Ovally</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">Spacing &amp; radius tokens</span><span class="sg-inherit-note">Unchanged</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">✓</span><span class="sg-inherit-name">Cards, badges, dividers</span><span class="sg-inherit-note">Ovally base</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">↻</span><span class="sg-inherit-name">--font-display → Bitcount Single</span><span class="sg-inherit-note">replaces Glegoo · wght 300;400</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">↻</span><span class="sg-inherit-name">--font-body → Unbounded</span><span class="sg-inherit-note">replaces Funnel Sans · all 300 light</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">↻</span><span class="sg-inherit-name">Color tokens — dark + electric</span><span class="sg-inherit-note">brands/brand-olafakomi.css</span></div>
+        </div>
+
+        <p class="sg-h2">Fonts</p>
+        <div class="sg-code">
+<span class="c">/* Load in &lt;head&gt; */</span>
+<span class="t">fonts.googleapis.com/css2?family=Bitcount+Single:wght@300;400
+  &amp;family=Unbounded:wght@300;400;500;600;700</span>
+
+<span class="c">/* Tokens set by brand file */</span>
+<span class="v">--font-display</span>: "Bitcount Single", system-ui, sans-serif;
+<span class="v">--font-body</span>:    "Unbounded", system-ui, sans-serif;</div>
+
+        <p class="sg-h2">Colors</p>
+        <div class="sg-swatch-grid">
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#191919"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Background</p><p class="sg-swatch-label">#191919</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#1F1F1F;border:1px solid #262626"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Surface</p><p class="sg-swatch-label">#1F1F1F</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#7B72FF"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent (lavender)</p><p class="sg-swatch-label">#7B72FF</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#4837F3"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent hover (blue)</p><p class="sg-swatch-label">#4837F3</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#FF7974"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Accent warm (coral)</p><p class="sg-swatch-label">#FF7974</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#291F8D"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Deep blue</p><p class="sg-swatch-label">#291F8D</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#F0F0F0"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Text</p><p class="sg-swatch-label">#F0F0F0</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#9A9AAA"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Text muted</p><p class="sg-swatch-label">#9A9AAA</p></div></div>
+          <div class="sg-swatch"><div class="sg-swatch-color" style="background:#7581A6"></div><div class="sg-swatch-info"><p class="sg-swatch-name">Text faint</p><p class="sg-swatch-label">#7581A6</p></div></div>
+        </div>
+
+        <p class="sg-h2">File</p>
+        <div class="sg-code"><span class="t">&lt;link</span> href=<span class="v">"brands/brand-olafakomi.css"</span> <span class="t">/&gt;</span></div>
+      </div>
+
+
+      <!-- ─ USE CASE: NEWSLETTER ────────────────────── -->
+      <div class="sg-panel" id="panel-newsletter" hidden>
+        <p class="sg-page-eyebrow">Use Cases</p>
+        <h1 class="sg-page-title">Newsletter</h1>
+        <p class="sg-page-desc">Ovasys newsletter design — Takes by Ovasys. How Ovally tokens translate to email and newsletter layout.</p>
+
+        <div class="sg-placeholder">
+          <div class="sg-placeholder-icon">—</div>
+          <p class="sg-placeholder-title">Not yet documented</p>
+          <p class="sg-placeholder-desc">Newsletter design tokens, layout grid, header/footer patterns and content block templates for Takes by Ovasys will be documented here.</p>
+        </div>
+
+        <p class="sg-h2" style="margin-top:40px;">What will be documented</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Email-safe font stack</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Layout grid (600px email width)</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Header block</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Body content blocks</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">CTA button template</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Footer block</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Dark/light mode handling</span><span class="sg-inherit-note">TBD</span></div>
         </div>
       </div>
 
-      <div class="sg-block">
-        <p class="sg-block-label">Composed Display Styles</p>
-        <div class="sg-preview sg-preview--col" style="gap:12px;">
-          <p class="display-hero" style="font-size:clamp(32px,4vw,56px);">display-hero</p>
-          <p class="display-section" style="font-size:clamp(28px,3.5vw,48px);">display-section</p>
-          <p class="display-card">display-card</p>
-          <p class="heading">heading</p>
-          <p class="body-lg">body-lg — The standard large body copy style.</p>
-          <p class="body">body — The default body text size and weight.</p>
-          <p class="body-sm">body-sm — Secondary descriptive text.</p>
+
+      <!-- ─ USE CASE: SOCIAL MEDIA ──────────────────── -->
+      <div class="sg-panel" id="panel-social" hidden>
+        <p class="sg-page-eyebrow">Use Cases</p>
+        <h1 class="sg-page-title">Social Media</h1>
+        <p class="sg-page-desc">How Ovally tokens apply to social media designs for Ovasys — post templates, story formats, announcement cards.</p>
+
+        <div class="sg-placeholder">
+          <div class="sg-placeholder-icon">—</div>
+          <p class="sg-placeholder-title">Not yet documented</p>
+          <p class="sg-placeholder-desc">Social post templates, format specs (1:1, 9:16, 16:9) and design tokens for Ovasys social media content will be documented here.</p>
+        </div>
+
+        <p class="sg-h2" style="margin-top:40px;">What will be documented</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Post formats &amp; dimensions</span><span class="sg-inherit-note">1:1 · 4:5 · 9:16</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Announcement card template</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Quote / takeaway card</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Event promotion card</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Story/reel template</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Brand mark usage</span><span class="sg-inherit-note">TBD</span></div>
         </div>
       </div>
-    </section>
 
+      <!-- ── UI Product ──────────────────────────────── -->
+      <div class="sg-panel" id="panel-ui-product" hidden>
+        <p class="sg-page-eyebrow">Use Cases</p>
+        <h1 class="sg-page-title">UI Product</h1>
+        <p class="sg-page-desc">How Ovally tokens extend into digital product interfaces — dashboards, apps, SaaS tools built under the Ovasys umbrella.</p>
 
-    <!-- FOOTER -->
-    <footer class="sg-footer">
-      <div class="sg-footer-left">
-        <strong>Ovally</strong> · Ovasys Design System · v1.0<br>
-        ovasys-core.css + themes/theme-{name}.css
+        <div class="sg-placeholder">
+          <div class="sg-placeholder-icon">—</div>
+          <p class="sg-placeholder-title">Not yet documented</p>
+          <p class="sg-placeholder-desc">Component patterns, interaction states, data display, and navigation structures for Ovasys product UIs will be documented here.</p>
+        </div>
+
+        <p class="sg-h2" style="margin-top:40px;">What will be documented</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Navigation patterns</span><span class="sg-inherit-note">sidebar · topbar · tabs</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Data display components</span><span class="sg-inherit-note">tables · stat cards · charts</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Form patterns</span><span class="sg-inherit-note">inline edit · multi-step</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Interaction states</span><span class="sg-inherit-note">loading · empty · error</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Modal &amp; overlay patterns</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Density &amp; spacing rules</span><span class="sg-inherit-note">compact · default · relaxed</span></div>
+        </div>
       </div>
-      <div class="theme-switcher" role="group">
-        <button class="theme-btn active" data-theme="ovasys" onclick="setTheme('ovasys')">Ovasys</button>
-        <button class="theme-btn" data-theme="redlyne" onclick="setTheme('redlyne')">Redlyne</button>
-        <button class="theme-btn" data-theme="scai" onclick="setTheme('scai')">SCAI</button>
-      </div>
-    </footer>
 
-  </main>
+      <!-- ── Motion & Video ─────────────────────────── -->
+      <div class="sg-panel" id="panel-motion" hidden>
+        <p class="sg-page-eyebrow">Use Cases</p>
+        <h1 class="sg-page-title">Motion & Video</h1>
+        <p class="sg-page-desc">Ovally applied to motion design — animated brand content, explainer videos, and short-form reels across Ovasys projects.</p>
+
+        <div class="sg-placeholder">
+          <div class="sg-placeholder-icon">—</div>
+          <p class="sg-placeholder-title">Not yet documented</p>
+          <p class="sg-placeholder-desc">Motion language, animation easing curves, video frame templates, and brand motion rules will be documented here.</p>
+        </div>
+
+        <p class="sg-h2" style="margin-top:40px;">What will be documented</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Easing &amp; timing tokens</span><span class="sg-inherit-note">from ovasys-core</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Intro / outro templates</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Lower-third style</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Short-form reel frame</span><span class="sg-inherit-note">9:16</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Brand color in motion</span><span class="sg-inherit-note">per brand</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Typography in video</span><span class="sg-inherit-note">Glegoo display · Funnel Sans body</span></div>
+        </div>
+      </div>
+
+      <!-- ── Documents ──────────────────────────────── -->
+      <div class="sg-panel" id="panel-documents" hidden>
+        <p class="sg-page-eyebrow">Use Cases</p>
+        <h1 class="sg-page-title">Documents</h1>
+        <p class="sg-page-desc">Branded document design for Ovasys — proposals, reports, contracts, and client-facing deliverables.</p>
+
+        <div class="sg-placeholder">
+          <div class="sg-placeholder-icon">—</div>
+          <p class="sg-placeholder-title">Not yet documented</p>
+          <p class="sg-placeholder-desc">Document templates, page layout rules, typography hierarchy for long-form content, and branded header/footer styles will be documented here.</p>
+        </div>
+
+        <p class="sg-h2" style="margin-top:40px;">What will be documented</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Page layout &amp; margins</span><span class="sg-inherit-note">A4 · Letter</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Heading hierarchy</span><span class="sg-inherit-note">H1–H4 in documents</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Proposal template</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Report / brief template</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Cover page style</span><span class="sg-inherit-note">per brand</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Header &amp; footer rules</span><span class="sg-inherit-note">TBD</span></div>
+        </div>
+      </div>
+
+      <!-- ── Slide Decks ────────────────────────────── -->
+      <div class="sg-panel" id="panel-slide-decks" hidden>
+        <p class="sg-page-eyebrow">Use Cases</p>
+        <h1 class="sg-page-title">Slide Decks</h1>
+        <p class="sg-page-desc">Ovally applied to presentation design — pitch decks, internal briefings, and client-facing slide templates across brands.</p>
+
+        <div class="sg-placeholder">
+          <div class="sg-placeholder-icon">—</div>
+          <p class="sg-placeholder-title">Not yet documented</p>
+          <p class="sg-placeholder-desc">Slide templates, layout grid, text hierarchy for presentations, and per-brand deck themes will be documented here.</p>
+        </div>
+
+        <p class="sg-h2" style="margin-top:40px;">What will be documented</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Slide format &amp; grid</span><span class="sg-inherit-note">16:9</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Title slide layout</span><span class="sg-inherit-note">per brand</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Content slide layouts</span><span class="sg-inherit-note">1-col · 2-col · hero stat</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Pitch deck template</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Type scale in slides</span><span class="sg-inherit-note">display · body · caption</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Chart &amp; data slide</span><span class="sg-inherit-note">TBD</span></div>
+        </div>
+      </div>
+
+      <!-- ── Website Designs ───────────────────────── -->
+      <div class="sg-panel" id="panel-websites" hidden>
+        <p class="sg-page-eyebrow">Use Cases</p>
+        <h1 class="sg-page-title">Website Designs</h1>
+        <p class="sg-page-desc">How Ovally tokens structure client and internal websites — section patterns, layout grids, and component usage for web builds.</p>
+
+        <div class="sg-placeholder">
+          <div class="sg-placeholder-icon">—</div>
+          <p class="sg-placeholder-title">Not yet documented</p>
+          <p class="sg-placeholder-desc">Website section patterns, responsive layout rules, hero structures, and per-brand web guidelines will be documented here.</p>
+        </div>
+
+        <p class="sg-h2" style="margin-top:40px;">What will be documented</p>
+        <div class="sg-inherit-list">
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Hero section patterns</span><span class="sg-inherit-note">centered · split · editorial</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Section layout grid</span><span class="sg-inherit-note">1280px max · clamp padding</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Nav &amp; footer patterns</span><span class="sg-inherit-note">TBD</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Responsive breakpoints</span><span class="sg-inherit-note">mobile · tablet · desktop</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Animation on scroll</span><span class="sg-inherit-note">.fi fade-in from core</span></div>
+          <div class="sg-inherit-row"><span class="sg-inherit-icon">—</span><span class="sg-inherit-name">Per-brand web overrides</span><span class="sg-inherit-note">Ovasys · SCAI · Redlyne · Ola Fakomi</span></div>
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+
+  <!-- Mobile bottom nav -->
+  <nav class="sg-mobile-nav" aria-label="Navigation">
+    <div class="sg-mobile-nav-inner">
+      <button class="sg-mobile-tab active" data-panel="introduction" onclick="navigate('introduction')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Intro
+      </button>
+      <button class="sg-mobile-tab" data-panel="typography" onclick="navigate('typography')">
+        <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        Type
+      </button>
+      <button class="sg-mobile-tab" data-panel="color" onclick="navigate('color')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/></svg>
+        Color
+      </button>
+      <button class="sg-mobile-tab" data-panel="brand-ovasys" onclick="navigate('brand-ovasys')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Brands
+      </button>
+    </div>
+  </nav>
 
 
   <script>
-    function setTheme(name) {
-      document.documentElement.setAttribute('data-theme', name);
-      document.querySelectorAll('.theme-btn').forEach(function(btn) {
-        btn.classList.toggle('active', btn.dataset.theme === name);
+    var TITLES = {
+      'introduction':     'Introduction',
+      'typography':       'Typography',
+      'color':            'Color',
+      'scale':            'Scale',
+      'buttons':          'Buttons',
+      'cards':            'Cards',
+      'badges':           'Badges & Labels',
+      'forms':            'Forms',
+      'brand-ovasys':     'Ovasys — Brand',
+      'brand-scai':       'STEM / SCAI — Brand',
+      'brand-redlyne':    'Redlyne — Brand',
+      'brand-olafakomi':  'Ola Fakomi — Brand',
+      'newsletter':       'Newsletter',
+      'social':           'Social Media',
+      'ui-product':       'UI Product',
+      'motion':           'Motion & Video',
+      'documents':        'Documents',
+      'slide-decks':      'Slide Decks',
+      'websites':         'Website Designs',
+    };
+
+    // Which nav group each panel belongs to
+    var PANEL_GROUP = {
+      'introduction':   'system',
+      'typography':     'foundations',
+      'color':          'foundations',
+      'scale':          'foundations',
+      'buttons':        'components',
+      'cards':          'components',
+      'badges':         'components',
+      'forms':          'components',
+      'brand-ovasys':   'brands',
+      'brand-scai':     'brands',
+      'brand-redlyne':  'brands',
+      'brand-olafakomi':'brands',
+      'newsletter':     'use-cases',
+      'social':         'use-cases',
+      'ui-product':     'use-cases',
+      'motion':         'use-cases',
+      'documents':      'use-cases',
+      'slide-decks':    'use-cases',
+      'websites':       'use-cases',
+    };
+
+    function openGroup(groupId) {
+      document.querySelectorAll('.sg-nav-group').forEach(function(g) {
+        g.classList.toggle('open', g.dataset.group === groupId);
       });
-      localStorage.setItem('ovally-theme', name);
     }
 
-    // Init from saved preference
-    var saved = localStorage.getItem('ovally-theme');
-    if (saved) setTheme(saved);
+    function toggleGroup(groupId) {
+      var group = document.querySelector('[data-group="' + groupId + '"]');
+      if (!group) return;
+      var wasOpen = group.classList.contains('open');
+      document.querySelectorAll('.sg-nav-group').forEach(function(g) { g.classList.remove('open'); });
+      if (!wasOpen) group.classList.add('open');
+    }
+
+    function navigate(id) {
+      document.querySelectorAll('.sg-panel').forEach(function(p) { p.hidden = true; });
+      var panel = document.getElementById('panel-' + id);
+      if (panel) panel.hidden = false;
+
+      document.querySelectorAll('.sg-nav-sublink').forEach(function(l) {
+        l.classList.toggle('active', l.dataset.panel === id);
+      });
+
+      document.querySelectorAll('.sg-mobile-tab').forEach(function(t) {
+        t.classList.toggle('active', t.dataset.panel === id);
+      });
+
+      // Open the group that contains this panel
+      var group = PANEL_GROUP[id];
+      if (group) openGroup(group);
+
+      document.title = (TITLES[id] || id) + ' — Ovally';
+      history.replaceState(null, '', '#' + id);
+
+      var main = document.querySelector('.sg-main');
+      if (main) main.scrollTop = 0;
+    }
+
+    function setBrand(name) {
+      document.documentElement.setAttribute('data-brand', name);
+      document.querySelectorAll('.sg-brand-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.b === name);
+      });
+      localStorage.setItem('ovally-brand', name);
+    }
+
+    // Init brand
+    var savedBrand = localStorage.getItem('ovally-brand') || 'ovasys';
+    setBrand(savedBrand);
+
+    // Init panel from hash
+    var hash = window.location.hash.replace('#', '');
+    if (hash && document.getElementById('panel-' + hash)) {
+      navigate(hash);
+    } else {
+      // Default: open system group
+      openGroup('system');
+    }
   </script>
 
 </body>

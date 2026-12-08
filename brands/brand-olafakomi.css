@@ -1,0 +1,98 @@
+/* ════════════════════════════════════════════════════════════════
+   OVALLY — Brand: Ola Fakomi
+   olafakomi.com · Personal brand of Ovasys lead designer
+   ────────────────────────────────────────────────────────────────
+   Source of truth: OlaFakomiFolio/index.html + src/type.css
+
+   Font overrides (both differ from Ovally core):
+   ┌─────────────────────────────────────────────────────────────┐
+   │  --font-display → "Bitcount Single"  (editorial / loader)  │
+   │  --font-body    → "Unbounded"        (all UI text)         │
+   │                                                             │
+   │  Load in <head>:                                            │
+   │  fonts.googleapis.com/css2?family=Bitcount+Single:         │
+   │    wght@300;400&family=Unbounded:wght@300;400;500;600;700   │
+   └─────────────────────────────────────────────────────────────┘
+
+   Inheritance from Ovally:
+   - Spacing, radius, layout tokens: unchanged
+   - Form elements, cards, badges, dividers: Ovally base
+
+   Overrides:
+   - --font-display, --font-body (see above)
+   - Full color palette (dark, electric blue/lavender + coral)
+   - Type scale weights (all 300 light)
+   ════════════════════════════════════════════════════════════════ */
+
+[data-brand="olafakomi"] {
+
+  /* ── Font overrides ── */
+  --font-display: "Bitcount Single", system-ui, sans-serif;
+  --font-body:    "Unbounded", system-ui, sans-serif;
+
+  /* ── Backgrounds & Surfaces ── */
+  --color-bg:        #191919;             /* --bg */
+  --color-surface:   #1F1F1F;             /* --bg-card */
+  --color-surface-2: #1C1C1C;             /* btn-secondary bg */
+  --color-surface-3: #262626;             /* hover / elevated */
+
+  /* ── Borders ── */
+  --color-border:    rgba(255, 255, 255, 0.07);   /* --border */
+  --color-border-s:  rgba(255, 255, 255, 0.04);
+  --color-border-xs: rgba(255, 255, 255, 0.02);
+
+  /* ── Text ── */
+  --color-white:      #ffffff;
+  --color-text:       #F0F0F0;            /* --text */
+  --color-text-muted: #9A9AAA;            /* --text-dim */
+  --color-text-faint: #7581A6;            /* --muted */
+  --color-text-ghost: rgba(255, 255, 255, 0.15);
+  --color-text-light: #D8D8D8;
+
+  /* ── Accent: Lavender-blue ── */
+  --color-accent:       #7B72FF;          /* --accent */
+  --color-accent-dim:   rgba(72, 55, 243, 0.15);  /* from btn-secondary hover */
+  --color-accent-hover: #4837F3;          /* --blue (deeper interactive) */
+
+  /* ── Accent warm: Coral (focus rings, secondary CTA) ── */
+  --color-accent-warm:     #FF7974;       /* --red */
+  --color-accent-warm-dim: rgba(255, 121, 116, 0.12);
+
+  /* ── Deep blue (gradient / card overlays) ── */
+  --color-deep:        #291F8D;           /* --blue-deep */
+
+  /* ── Glass surface ── */
+  --color-glass:       rgba(25, 25, 25, 0.72);    /* --bg-glass */
+
+  /* ── Project aliases — OlaFakomiFolio short naming ──────────────────────
+     These let the folio pull from Ovally without renaming CSS variables.
+     ─────────────────────────────────────────────────────────────────────── */
+
+  /* Colors */
+  --bg:          var(--color-bg);
+  --bg-card:     var(--color-surface);
+  --bg-glass:    var(--color-glass);
+  --text:        var(--color-text);
+  --text-dim:    var(--color-text-muted);
+  --muted:       var(--color-text-faint);
+  --border:      var(--color-border);
+  --accent:      var(--color-accent);
+  --blue:        var(--color-accent-hover);
+  --red:         var(--color-accent-warm);
+  --blue-deep:   var(--color-deep);
+
+  /* Size tokens */
+  --fs-display:    var(--text-5xl);       /* 40px */
+  --fs-heading:    var(--text-heading);   /* 36px */
+  --fs-subheading: var(--text-3xl);       /* 24px */
+  --fs-label:      var(--text-xl);        /* 18px */
+  --fs-body:       var(--text-md);        /* 15px */
+  --fs-small:      var(--text-sm);        /* 13px */
+  --fs-caption:    var(--text-xs);        /* 11px */
+
+  /* Tracking tokens */
+  --track-display: var(--tracking-close);    /* -0.03em */
+  --track-heading: var(--tracking-near);     /* -0.02em */
+  --track-text:    var(--tracking-wide);     /* 0.02em  */
+  --track-caps:    var(--tracking-widest);   /* 0.10em  */
+}
