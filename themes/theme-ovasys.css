@@ -1,0 +1,33 @@
+/* ════════════════════════════════════════════════════════════════
+   OVALLY — Theme: Ovasys
+   Dark background · Purple accent
+   Used by: Ovasys website, event-kit, internal dashboards
+   ════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="ovasys"] {
+
+  /* ── Backgrounds & Surfaces ── */
+  --color-bg:        #191919;
+  --color-surface:   #1d1d1d;
+  --color-surface-2: #1f1f1f;
+  --color-surface-3: #242424;
+
+  /* ── Borders ── */
+  --color-border:    rgba(255, 255, 255, 0.13);
+  --color-border-s:  rgba(255, 255, 255, 0.05);
+  --color-border-xs: rgba(255, 255, 255, 0.04);
+
+  /* ── Text ── */
+  --color-white:      #ffffff;
+  --color-text:       rgba(255, 255, 255, 0.70);
+  --color-text-muted: rgba(255, 255, 255, 0.55);
+  --color-text-faint: rgba(255, 255, 255, 0.30);
+  --color-text-ghost: rgba(255, 255, 255, 0.20);
+  --color-text-light: #dadada;
+
+  /* ── Accent: Purple ── */
+  --color-accent:       #BAA3FD;
+  --color-accent-dim:   rgba(186, 163, 253, 0.12);
+  --color-accent-hover: rgba(186, 163, 253, 0.80);
+}

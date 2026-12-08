@@ -1,0 +1,54 @@
+/* ════════════════════════════════════════════════════════════════
+   OVALLY — Theme: SCAI
+   Light warm-ivory background · Terracotta accent
+   Used by: STEM Connect Attendee Index, case study pages
+   ════════════════════════════════════════════════════════════════ */
+
+[data-theme="scai"] {
+
+  /* ── Backgrounds & Surfaces ── */
+  --color-bg:        hsl(56 20% 95%);   /* #F5F4EE warm ivory */
+  --color-surface:   hsl(0 0% 100%);    /* #FFFFFF white */
+  --color-surface-2: hsl(50 12% 92%);   /* #EFEDE5 muted */
+  --color-surface-3: hsl(50 10% 88%);   /* hover */
+
+  /* ── Borders ── */
+  --color-border:    hsl(50 15% 86%);   /* #E4E1D6 */
+  --color-border-s:  hsl(50 15% 90%);
+  --color-border-xs: hsl(50 15% 93%);
+
+  /* ── Text ── */
+  --color-white:      #ffffff;
+  --color-text:       hsl(40 5% 11%);   /* #1F1E1C dark */
+  --color-text-muted: hsl(45 5% 40%);   /* #6B6960 */
+  --color-text-faint: hsl(50 5% 58%);   /* #9A978C */
+  --color-text-ghost: hsl(50 5% 75%);
+  --color-text-light: hsl(40 5% 20%);
+
+  /* ── Accent: Terracotta ── */
+  --color-accent:       hsl(15 56% 52%);   /* #C96442 */
+  --color-accent-dim:   hsl(15 55% 92%);   /* #F6E3DA */
+  --color-accent-hover: hsl(15 59% 44%);   /* #B4552F */
+
+  /* ── Status colors ── */
+  --color-success:      hsl(116 25% 39%);  /* #4F7A4A */
+  --color-success-dim:  hsl(110 20% 91%);
+  --color-warning:      hsl(36 72% 42%);   /* #B7791F */
+  --color-warning-dim:  hsl(36 60% 90%);
+  --color-danger:       hsl(10 65% 45%);   /* #B3412E */
+  --color-danger-dim:   hsl(10 60% 93%);
+
+  /* ── Light-theme overrides ── */
+  /* White text classes flip to dark on light backgrounds */
+  --color-on-accent:  #ffffff;
+}
+
+/* On light theme, "white" text needs to be dark */
+[data-theme="scai"] .display-hero,
+[data-theme="scai"] .display-section,
+[data-theme="scai"] .display-card,
+[data-theme="scai"] .heading,
+[data-theme="scai"] .section-title { color: var(--color-text); }
+
+[data-theme="scai"] .text-white { color: var(--color-text); }
+[data-theme="scai"] .num-chip   { color: var(--color-text); }

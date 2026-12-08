@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ovasys">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ovally — Ovasys Design System</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Glegoo:wght@400;700&family=Funnel+Sans:ital,wdth,wght@0,75..125,300..800;1,75..125,300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Ovally: core + all themes -->
+  <link rel="stylesheet" href="ovasys-core.css" />
+  <link rel="stylesheet" href="themes/theme-ovasys.css" />
+  <link rel="stylesheet" href="themes/theme-redlyne.css" />
+  <link rel="stylesheet" href="themes/theme-scai.css" />
+
+  <style>
+    /* ── Style guide chrome only — not part of the design system ── */
+
+    /* Nav */
+    .sg-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      z-index: var(--z-nav);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border-s);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .sg-logo {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: -0.02em;
+    }
+    .sg-logo span {
+      color: var(--color-accent);
+    }
+    .sg-version {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-faint);
+      margin-left: 10px;
+    }
+    .sg-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Theme switcher */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border-s);
+      border-radius: var(--r-pill);
+      padding: 3px;
+    }
+    .theme-btn {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      background: none;
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 5px 14px;
+      cursor: pointer;
+      transition: all var(--duration-base) var(--ease-out);
+      white-space: nowrap;
+    }
+    .theme-btn:hover { color: var(--color-text); }
+    .theme-btn.active {
+      background: var(--color-accent);
+      color: var(--color-bg);
+      font-weight: 500;
+    }
+
+    /* Layout */
+    main {
+      padding-top: 56px;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+
+    /* Section blocks */
+    .sg-section {
+      padding: 64px 0 0;
+      border-top: 1px solid var(--color-border-s);
+      margin-top: 64px;
+    }
+    .sg-section:first-child { border-top: none; }
+
+    .sg-section-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+    .sg-section-heading {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: -0.03em;
+      margin-bottom: 40px;
+    }
+
+    /* Sub-block */
+    .sg-block {
+      margin-bottom: 48px;
+    }
+    .sg-block-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-faint);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border-s);
+    }
+
+    /* Preview box */
+    .sg-preview {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-s);
+      border-radius: var(--r);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .sg-preview--col {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Color swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .swatch {
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 1px solid var(--color-border-s);
+    }
+    .swatch-color {
+      height: 56px;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: 8px 10px;
+      background: var(--color-surface-2);
+    }
+    .swatch-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-muted);
+      margin-bottom: 2px;
+    }
+    .swatch-value {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-faint);
+    }
+
+    /* Type scale rows */
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border-xs);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-row-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--color-text-faint);
+      width: 100px;
+      flex-shrink: 0;
+    }
+    .type-row-sample {
+      color: var(--color-white);
+      line-height: 1.2;
+    }
+
+    /* Spacing & radius visuals */
+    .scale-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .scale-block {
+      background: var(--color-accent-dim);
+      border: 1px solid var(--color-accent);
+    }
+    .scale-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--color-text-faint);
+      text-align: center;
+    }
+
+    /* Radius visuals */
+    .radius-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+    }
+    .radius-box {
+      width: 64px;
+      height: 64px;
+      background: var(--color-accent-dim);
+      border: 1.5px solid var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero */
+    .sg-hero {
+      padding: 80px 0 64px;
+    }
+    .sg-hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 20px;
+    }
+    .sg-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      color: var(--color-white);
+      margin-bottom: 16px;
+    }
+    .sg-hero-sub {
+      font-size: var(--text-lg);
+      font-weight: var(--weight-light);
+      color: var(--color-text-muted);
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+    .sg-load-order {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-s);
+      border-radius: var(--r-sm);
+      padding: 16px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-text-muted);
+      line-height: 2;
+      max-width: 560px;
+    }
+    .sg-load-order .comment { color: var(--color-text-faint); }
+    .sg-load-order .tag     { color: var(--color-accent); }
+    .sg-load-order .attr    { color: var(--color-text-muted); }
+    .sg-load-order .val     { color: var(--color-text); }
+
+    /* Footer */
+    .sg-footer {
+      margin-top: 96px;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--color-border-s);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sg-footer-left {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-faint);
+    }
+    .sg-footer-left strong {
+      color: var(--color-accent);
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="sg-nav">
+    <div style="display:flex;align-items:center;gap:0">
+      <span class="sg-logo">Ov<span>ally</span></span>
+      <span class="sg-version">v1.0</span>
+    </div>
+    <div class="sg-nav-right">
+      <div class="theme-switcher" role="group" aria-label="Theme switcher">
+        <button class="theme-btn active" data-theme="ovasys" onclick="setTheme('ovasys')">Ovasys</button>
+        <button class="theme-btn" data-theme="redlyne" onclick="setTheme('redlyne')">Redlyne</button>
+        <button class="theme-btn" data-theme="scai" onclick="setTheme('scai')">SCAI</button>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+
+    <!-- HERO -->
+    <div class="sg-hero">
+      <p class="sg-hero-eyebrow">Ovasys Design System</p>
+      <h1 class="sg-hero-title">Ovally</h1>
+      <p class="sg-hero-sub">Brand-invariant foundations. One core. Three themes. Extend with a project layer.</p>
+      <div class="sg-load-order">
+        <span class="comment">&lt;!-- 1. Core — always --&gt;</span><br>
+        <span class="tag">&lt;link</span> <span class="attr">href=</span><span class="val">"ovasys-core.css"</span> <span class="tag">/&gt;</span><br>
+        <span class="comment">&lt;!-- 2. Theme — pick one --&gt;</span><br>
+        <span class="tag">&lt;link</span> <span class="attr">href=</span><span class="val">"themes/theme-ovasys.css"</span> <span class="tag">/&gt;</span><br>
+        <span class="comment">&lt;!-- 3. Project — your custom layer --&gt;</span><br>
+        <span class="tag">&lt;link</span> <span class="attr">href=</span><span class="val">"your-project.css"</span> <span class="tag">/&gt;</span>
+      </div>
+    </div>
+
+
+    <!-- TYPOGRAPHY -->
+    <section class="sg-section" id="typography">
+      <p class="sg-section-title">01</p>
+      <h2 class="sg-section-heading">Typography</h2>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Font Families</p>
+        <div class="sg-preview sg-preview--col" style="gap:24px;">
+          <div>
+            <p style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--color-white);letter-spacing:-0.03em;line-height:1.1;">Glegoo — Display</p>
+            <p style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);margin-top:4px;">--font-display · Headlines, big numbers, section titles</p>
+          </div>
+          <div>
+            <p style="font-family:var(--font-body);font-size:22px;font-weight:300;color:var(--color-white);letter-spacing:-0.01em;">Funnel Sans — Body</p>
+            <p style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);margin-top:4px;">--font-body · Body copy, labels, buttons, UI text</p>
+          </div>
+          <div>
+            <p style="font-family:var(--font-mono);font-size:18px;color:var(--color-white);">Geist Mono — Mono</p>
+            <p style="font-family:var(--font-mono);font-size:11px;color:var(--color-text-faint);margin-top:4px;">--font-mono · Code, data tags, eyebrow labels</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Type Scale — Display (Glegoo)</p>
+        <div class="sg-preview sg-preview--col" style="gap:0;padding:24px 32px;">
+          <div class="type-row">
+            <span class="type-row-label">--text-8xl</span>
+            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-8xl);font-weight:700;letter-spacing:-0.05em;line-height:1;">Aa</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-7xl</span>
+            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-7xl);font-weight:700;letter-spacing:-0.04em;line-height:1;">Aa</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-6xl</span>
+            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-6xl);font-weight:700;letter-spacing:-0.03em;line-height:1.1;">Section Title</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-4xl</span>
+            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:700;letter-spacing:-0.02em;">Card Headline</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-3xl</span>
+            <span class="type-row-sample" style="font-family:var(--font-display);font-size:var(--text-3xl);font-weight:700;">Sub-heading</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Type Scale — Body (Funnel Sans)</p>
+        <div class="sg-preview sg-preview--col" style="gap:0;padding:24px 32px;">
+          <div class="type-row">
+            <span class="type-row-label">--text-xl  · 400</span>
+            <span class="type-row-sample" style="font-size:var(--text-xl);font-weight:400;">The quick brown fox jumps over the lazy dog.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-lg  · 300</span>
+            <span class="type-row-sample" style="font-size:var(--text-lg);font-weight:300;">The quick brown fox jumps over the lazy dog.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-base · 300</span>
+            <span class="type-row-sample" style="font-size:var(--text-base);font-weight:300;">The quick brown fox jumps over the lazy dog.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-sm  · 300</span>
+            <span class="type-row-sample" style="font-size:var(--text-sm);font-weight:300;color:var(--color-text-muted);">The quick brown fox jumps over the lazy dog.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-row-label">--text-xs  · 400 ·  LABEL</span>
+            <span class="type-row-sample" style="font-size:var(--text-xs);font-weight:400;letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);">Section Label</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- COLOR -->
+    <section class="sg-section" id="color">
+      <p class="sg-section-title">02</p>
+      <h2 class="sg-section-heading">Color</h2>
+      <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:32px;margin-top:-24px;">Switch the theme above to see each palette.</p>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Backgrounds & Surfaces</p>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-bg)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-bg</p><p class="swatch-value">Page background</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-surface)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-surface</p><p class="swatch-value">Card surface</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-surface-2)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-surface-2</p><p class="swatch-value">Elevated / nav</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-surface-3)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-surface-3</p><p class="swatch-value">Hover state</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Accent</p>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-accent)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-accent</p><p class="swatch-value">Primary accent</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-accent-dim)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-accent-dim</p><p class="swatch-value">Fill / glow</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-accent-hover)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-accent-hover</p><p class="swatch-value">Hover state</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Text</p>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-text)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-text</p><p class="swatch-value">Primary</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-text-muted)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-text-muted</p><p class="swatch-value">Secondary</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-text-faint)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-text-faint</p><p class="swatch-value">Tertiary</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-text-ghost)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-text-ghost</p><p class="swatch-value">Decorative</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Borders</p>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-border)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-border</p><p class="swatch-value">Standard</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-border-s)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-border-s</p><p class="swatch-value">Subtle</p></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:var(--color-border-xs)"></div>
+            <div class="swatch-info"><p class="swatch-name">--color-border-xs</p><p class="swatch-value">Ghost</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SCALE -->
+    <section class="sg-section" id="scale">
+      <p class="sg-section-title">03</p>
+      <h2 class="sg-section-heading">Scale</h2>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Spacing</p>
+        <div class="sg-preview" style="align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-1);height:var(--space-1);"></div><span class="scale-label">4<br>sp-1</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-2);height:var(--space-2);"></div><span class="scale-label">8<br>sp-2</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-4);height:var(--space-4);"></div><span class="scale-label">16<br>sp-4</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-6);height:var(--space-6);"></div><span class="scale-label">24<br>sp-6</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-8);height:var(--space-8);"></div><span class="scale-label">32<br>sp-8</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-10);height:var(--space-10);"></div><span class="scale-label">40<br>sp-10</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-12);height:var(--space-12);"></div><span class="scale-label">48<br>sp-12</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-16);height:var(--space-16);"></div><span class="scale-label">64<br>sp-16</span></div>
+          <div class="scale-item"><div class="scale-block" style="width:var(--space-20);height:var(--space-20);"></div><span class="scale-label">80<br>sp-20</span></div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Radius</p>
+        <div class="sg-preview" style="align-items:center;flex-wrap:wrap;gap:20px;">
+          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-xs);"></div><span class="scale-label">6px<br>--r-xs</span></div>
+          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-sm);"></div><span class="scale-label">8px<br>--r-sm</span></div>
+          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r);"></div><span class="scale-label">16px<br>--r</span></div>
+          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-lg);"></div><span class="scale-label">24px<br>--r-lg</span></div>
+          <div class="scale-item"><div class="radius-box" style="border-radius:var(--r-xl);"></div><span class="scale-label">32px<br>--r-xl</span></div>
+          <div class="scale-item"><div class="radius-box" style="width:80px;height:40px;border-radius:var(--r-pill);"></div><span class="scale-label">999px<br>--r-pill</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- COMPONENTS -->
+    <section class="sg-section" id="components">
+      <p class="sg-section-title">04</p>
+      <h2 class="sg-section-heading">Components</h2>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Buttons</p>
+        <div class="sg-preview">
+          <a href="#" class="btn btn-primary">Primary button</a>
+          <a href="#" class="btn btn-ghost">
+            <span style="width:20px;height:20px;border-radius:4px;background:var(--color-accent-dim);display:inline-block;"></span>
+            Ghost button
+          </a>
+          <a href="#" class="btn btn-ghost-sm">Ghost SM</a>
+          <a href="#" class="btn btn-text">Text link →</a>
+          <a href="#" class="btn btn-link">Muted link</a>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Cards</p>
+        <div class="sg-preview sg-preview--col" style="gap:12px;">
+          <div class="card card-bordered" style="width:100%;">
+            <p style="font-size:var(--text-sm);color:var(--color-text-muted);">.card-bordered — standard bordered card</p>
+          </div>
+          <div class="card card-subtle card-pad-sm" style="width:100%;">
+            <p style="font-size:var(--text-sm);color:var(--color-text-muted);">.card-subtle — subtle surface fill</p>
+          </div>
+          <div class="card card-bordered card-hover card-accent-bar card-pad" style="width:100%;cursor:pointer;">
+            <p style="font-size:var(--text-sm);color:var(--color-text-muted);">.card-hover + .card-accent-bar — hover to see accent underline</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Badges & Labels</p>
+        <div class="sg-preview">
+          <span class="badge">Default badge</span>
+          <span class="badge badge-accent">Accent badge</span>
+          <span class="label" style="color:var(--color-accent);">Section label</span>
+          <span class="num-chip">01</span>
+          <span class="step-label">Step label</span>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Eyebrow Patterns</p>
+        <div class="sg-preview sg-preview--col" style="gap:20px;">
+          <div class="eyebrow"><span class="label">Eyebrow label</span></div>
+          <div class="section-eyebrow"><span class="label">Section eyebrow</span></div>
+          <span class="eyebrow-mono">Mono eyebrow</span>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Quote Blocks</p>
+        <div class="sg-preview sg-preview--col" style="gap:16px;">
+          <blockquote class="blockquote">
+            "The kind of product that makes you wonder why everything else is so complicated."
+          </blockquote>
+          <blockquote class="blockquote blockquote-lg">
+            "Larger pullquote variant for testimonials and featured quotes."
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Dividers</p>
+        <div class="sg-preview sg-preview--col" style="gap:16px;">
+          <div style="width:100%;"><div class="divider"></div><p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-top:6px;">.divider</p></div>
+          <div style="width:100%;"><div class="divider-s"></div><p style="font-family:var(--font-mono);font-size:10px;color:var(--color-text-faint);margin-top:6px;">.divider-s</p></div>
+          <div style="display:flex;gap:24px;align-items:stretch;height:48px;">
+            <div class="divider-v"></div>
+            <div class="divider-v-s"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Form Elements</p>
+        <div class="sg-preview sg-preview--col" style="gap:16px;max-width:480px;">
+          <div class="form-field">
+            <label class="form-label" for="sg-input">Input label</label>
+            <input class="form-input" id="sg-input" type="text" placeholder="Placeholder text" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sg-select">Select label</label>
+            <select class="form-select" id="sg-select">
+              <option value="" disabled selected>Select an option</option>
+              <option>Option one</option>
+              <option>Option two</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sg-textarea">Textarea label</label>
+            <textarea class="form-textarea" id="sg-textarea" placeholder="Longer text input..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-block">
+        <p class="sg-block-label">Composed Display Styles</p>
+        <div class="sg-preview sg-preview--col" style="gap:12px;">
+          <p class="display-hero" style="font-size:clamp(32px,4vw,56px);">display-hero</p>
+          <p class="display-section" style="font-size:clamp(28px,3.5vw,48px);">display-section</p>
+          <p class="display-card">display-card</p>
+          <p class="heading">heading</p>
+          <p class="body-lg">body-lg — The standard large body copy style.</p>
+          <p class="body">body — The default body text size and weight.</p>
+          <p class="body-sm">body-sm — Secondary descriptive text.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="sg-footer">
+      <div class="sg-footer-left">
+        <strong>Ovally</strong> · Ovasys Design System · v1.0<br>
+        ovasys-core.css + themes/theme-{name}.css
+      </div>
+      <div class="theme-switcher" role="group">
+        <button class="theme-btn active" data-theme="ovasys" onclick="setTheme('ovasys')">Ovasys</button>
+        <button class="theme-btn" data-theme="redlyne" onclick="setTheme('redlyne')">Redlyne</button>
+        <button class="theme-btn" data-theme="scai" onclick="setTheme('scai')">SCAI</button>
+      </div>
+    </footer>
+
+  </main>
+
+
+  <script>
+    function setTheme(name) {
+      document.documentElement.setAttribute('data-theme', name);
+      document.querySelectorAll('.theme-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.theme === name);
+      });
+      localStorage.setItem('ovally-theme', name);
+    }
+
+    // Init from saved preference
+    var saved = localStorage.getItem('ovally-theme');
+    if (saved) setTheme(saved);
+  </script>
+
+</body>
+</html>
